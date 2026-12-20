@@ -1,0 +1,3817 @@
+{
+  "source": "《明日方舟》危机合约第3赛季「净罪作战」宣传PV-compressed.mp4",
+  "project": "对抗路直播间",
+  "notes": [
+    "以《对抗路直播间》为项目名。画面只用英文，ZEYIN × LULU 是宣传双名，ORBIT 等是本片的海报标题。按 1920×1080、25 fps 排剪，时间区间左闭右开。原片 852×480，画面 2,157 帧共 86.28 秒，文件时长 86.314 秒。",
+    "26.44 秒进入主歌词，48.52 秒换 I，49.72 秒转入技能阵列，53.64 秒再以 HEAR ME! 命中重拍。英语落点参照原片预排，尚未收到原创录音。本仓库省略了第三方原片及切片。",
+    "实测切点按源帧定位，移焦或推移的分段点是执行提示。焦段、坐标、字号、推移百分比为本片设计值。三张原海报容纳四套立绘，65.72 秒同景换装是新增动作。",
+    "本版仅收录本项目素材。source 是历史参考作品名，reference_frame 仅标注历史位置。H3 包内 <Video 1> 为外部参考占位符，首版程序渲染不需要。"
+  ],
+  "rules": [
+    "从 10 组完整提示词生成各段画面。每次先按顺序挂对应静音视频 <Video 1> 与图片 <Picture N>，再复制整包。使用原片的运动、景别变化与节奏，不带入平台标志、角色、原字体、原歌词或音轨。生成画面是底片，字、技能精确轮廓、皮肤原图和结尾标志在合成时校准。",
+    "Ref2VA 的英文顺序为 subject_definitions → summary → retention_analysis → detailed_description → overall_soundscape → non_diegetic_music。summary 从 [reference generation] 开始。独立素材在每包从 1 编号，<Subject N> 指可见特征，<Picture N> 说明出处。具体成图主体与来源图不重复登记。",
+    "首镜 [Shot 1] 不写时间，后镜的 [Shot N] At MM:SS.mmm 使用包内时间。先交代画幅与层次，再写主体的起点、动作、速度和停点，最后写切换与现场声。truck 是机身横移，pan 是转机，dolly 是进退，zoom 改焦距，rack focus 只转移清晰面。",
+    "H3 每包 4–15 秒、原生 24 fps。此处每包 1 条静音片、0–9 张图。先按实际时长重采样回 25 fps，再按表中源帧数截取，删除尾部补帧。各镜按主尺复核，快速字卡、逐帧转场直接按 25 fps 执行，不能靠模型刚好出帧。",
+    "Master.txt 是 MV 总谱，使用 Global Aesthetic & Character Lock 和逐镜 Vocal Line、Typography、Visual & Action、Camera & Motion、Transition Out。每个重音一次主动文字事件。主词默认红 #FF203D 或白 #F7F5F2，字高约 0.22–0.54H。副词不设独立位移或缩放，连接字约 0.045H，页注约 0.025H。矩阵只动外层遮罩。",
+    "一条原创英文母带贯穿全片。分包不生成演唱或配乐，不绑定虚构的 <Audio 1>。若后续实际引用人声，唱词按 <d>[English] ...</d> 保留，屏幕文字单独排版。人声延长跨镜时不断音。母带未锁定前只把英语歌词作为剪辑提示。",
+    "图层顺序从底到顶，以 › 分隔。常规宽幅上下各约 12%，55.16–68.24 秒海报和 81.20 秒后定版满幅。黑条、字体、蒙版和闪白只合成一次。角色用原 PNG 为最终前景，模型若已画出人像，先遮净对应区域再贴原图。",
+    "技能浮雕按原技能 PNG 的透明通道限定外轮廓，按色块划分底板、银面、亮边三层。23.40 秒双环、54.20 秒十格阵列、四套皮肤与徽章定位均写入 JSON 的 layout。人声时间不等于字卡时长，实际出字以 type_events 为准。",
+    "镜头表里同一长镜内的焦点变化、主副词交接、透视变化也有独立编号。复制整包时已区分连续动作和硬切。切片末帧补足到整数秒，使用 25 fps 时间线按“保留帧”回剪。"
+  ],
+  "sources": [
+    {
+      "title": "H3 输入与时长",
+      "url": "https://github.com/MiniMax-AI/MiniMax-H3#system-overview"
+    },
+    {
+      "title": "H3 提示词技能",
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/skills/h3-prompt-writing/SKILL.md"
+    },
+    {
+      "title": "Ref2VA 六段与标签",
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/skills/h3-prompt-writing/references/ref-en.txt"
+    },
+    {
+      "title": "运镜和声音语法",
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/skills/h3-prompt-writing/references/base-en.txt"
+    },
+    {
+      "title": "MV 歌词与全局脚本",
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/skills/music-video-subtitle-generator/SKILL.md"
+    },
+    {
+      "title": "品牌素材与定版",
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/skills/brand-promo-video-generator/SKILL.md"
+    }
+  ],
+  "fps": 25,
+  "h3_fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "frames": 2157,
+  "duration": 86.28,
+  "audio_status": "English lyrics supplied. Cue times estimated from reference. Await original recording.",
+  "maps": [
+    {
+      "start": 0,
+      "end": 5.08,
+      "part": "黑场双片头",
+      "ref": "黑底粉色发行标，淡黑后换居中提示卡。两次定机，无画面摇移。",
+      "target": "红色 ZEYIN × LULU、小型白色铃星图形先后定住。移除平台标记与评级牌。"
+    },
+    {
+      "start": 5.08,
+      "end": 10.56,
+      "part": "穿越碎石场",
+      "ref": "顶光照出灰黑矿床，尖刺从下沿与右侧掠过。8.48 中央小标替换，背景保持前推。",
+      "target": "熔岩魔龙的鳞片铺成矿床，远光照出星轨，中央由 LULU 的铃星切至 ZEYIN。"
+    },
+    {
+      "start": 10.56,
+      "end": 11.88,
+      "part": "短促发令",
+      "ref": "小标满版、右侧大号期数、红底反相、纵向撕裂连续跳切。",
+      "target": "技能剪影铺列，超大 04 指四套皮肤，红黑闪切游戏双名。"
+    },
+    {
+      "start": 11.88,
+      "end": 18.44,
+      "part": "晶体穿行与题名",
+      "ref": "迎光穿梭晶簇，15.00 纵向拖影接网点，16.80 白屏块切两排大字，17.52 缩回左缘。",
+      "target": "沿四季雷纹前冲。龙鳞与技能切面反光，叠 ZEYIN 和 LULU，红色鞭痕贯穿。"
+    },
+    {
+      "start": 18.44,
+      "end": 23.4,
+      "part": "技能浮雕一",
+      "ref": "银边微距、侧面闪红、斜牌转正、换标、退到多排。21.80 低角度扫整片金属方牌。",
+      "target": "蓝盾铆钉、六叉雪晶、四色雷依次占焦，材质统一成暗镍。拉离后接红温火苗与天籁和声。"
+    },
+    {
+      "start": 23.4,
+      "end": 26,
+      "part": "环阵与静止",
+      "ref": "白方块径向退远填两圈。24.80 横向撕碎，24.88 换黑白碎石拼版。",
+      "target": "8 内 12 外的技能矩阵，空心对齐星铃，黑石过门给人声腾位置。"
+    },
+    {
+      "start": 26,
+      "end": 32.76,
+      "part": "歌词起句",
+      "ref": "先见黑红尖晶，26.44 才见大字。双栏、白字擦屏、窄窗口与右侧竖排交替。",
+      "target": "暗色星晶衬 DRAW 和 LIGHT，CLOUDS 经黑白条切成竖排 LIFTED。"
+    },
+    {
+      "start": 32.76,
+      "end": 40.32,
+      "part": "歌词中句",
+      "ref": "双窗中心实字，描边重复字不动。横向滑版、两层交错、四分屏、满版小字、实字回中。",
+      "target": "RISE 与 NOISE 交接，CHIME 与 Melody 分格，整句静态平铺后只提亮 SUNG 和 BEFORE。"
+    },
+    {
+      "start": 40.32,
+      "end": 44.92,
+      "part": "歌词重拍",
+      "ref": "横条开合，上下两行收束到单个词。41.96 停回晶体，42.76 开始阶梯句及白字砸落。",
+      "target": "SING 和 OUT 接力，短暂留空，GRAY 与 CLARITY 接管窄窗。"
+    },
+    {
+      "start": 44.92,
+      "end": 49.72,
+      "part": "歌词尾句与实战",
+      "ref": "重复短句、左图右文、散字聚合、凸面红字、单竖画与负形实机。",
+      "target": "小字静排衬 POWER、WARMTH、NOTE、BREATHE，I AM 内嵌泽音实战截图。"
+    },
+    {
+      "start": 49.72,
+      "end": 55.16,
+      "part": "技能浮雕二",
+      "ref": "低角度红雾下六边牌列斜向滑过，焦点从前排交给后排。53.64 透视大字，54.20 正视拉全。",
+      "target": "九枚技能组成十格，中心一枚复现。雪晶发白，HEAR ME! 冲屏，四色雷居右最大位。"
+    },
+    {
+      "start": 55.16,
+      "end": 58.48,
+      "part": "暗棚海报",
+      "ref": "全白后撤掉宽银幕遮幅，暗棚布景，左侧高竖字，实物投影与人物慢推。",
+      "target": "AI 音右置，蓝紫星环映在背光板，左侧金色 ORBIT。"
+    },
+    {
+      "start": 58.48,
+      "end": 63.2,
+      "part": "亮色换版",
+      "ref": "斜纹白擦，粉蓝纸张、花片和人物分层推近。",
+      "target": "女王音与粉穗长鞭置右，左侧 ROSE LASH，版心稳定。"
+    },
+    {
+      "start": 63.2,
+      "end": 68.24,
+      "part": "第三张跨页",
+      "ref": "白场压出薄荷水彩与花叶，长时间缓推，68.24 被红色笔触覆盖。",
+      "target": "旗袍音展扇，65.72 同版沿折扇边换天使音。两人均为泽音的皮肤，无额外硬切。"
+    },
+    {
+      "start": 68.24,
+      "end": 74.32,
+      "part": "红色长旋",
+      "ref": "红色流线绕固定白点打旋，斜向炫光与黑色上下遮幅回归。",
+      "target": "女王鞭梢、羽缘和星环收成同一股螺旋，暖光随歌词改变，主观镜头不跟着旋转。"
+    },
+    {
+      "start": 74.32,
+      "end": 81.08,
+      "part": "高潮破裂",
+      "ref": "岩核翻滚后爆开，76.20 径向碎裂，碎片缩成涡轮，镜头进入红黑刀片隧道。",
+      "target": "灼热龙鳞破开，碎片形成铃星光阑，远端短暂预示星轨徽章。"
+    },
+    {
+      "start": 81.08,
+      "end": 86.28,
+      "part": "徽章与尾黑",
+      "ref": "短白闪、红黑反相、竖条拉开，81.20 起定版。84.44 淡出，86.04 全黑。",
+      "target": "暗红烟雾中直接叠纯白泽音正脸徽章。82–84 秒保持静止，不加字或其他商标。"
+    }
+  ],
+  "lyrics": [
+    {
+      "id": "L01",
+      "start": 26.44,
+      "end": 28.28,
+      "line": "Draw me to the light,",
+      "role": "【动态主词】",
+      "main": "DRAW / LIGHT",
+      "sub": "me / to the",
+      "fx": "DRAW 自右滑至左上，me 固定右下。27.28 换双栏，LIGHT 从底边裁入，整词保留至白擦。"
+    },
+    {
+      "id": "L02",
+      "start": 29.16,
+      "end": 31.64,
+      "line": "let the clouds be lifted.",
+      "role": "【动态主词】",
+      "main": "CLOUDS / LIFTED.",
+      "sub": "let the / be",
+      "fx": "小字定左上，CLOUDS 从右下露出。白条携静止的 be 擦过，30.60 右沿竖排落锁。"
+    },
+    {
+      "id": "L03",
+      "start": 32.76,
+      "end": 36.08,
+      "line": "We can rise above the noise",
+      "role": "【动态主词】",
+      "main": "RISE / NOISE",
+      "sub": "We can / above the",
+      "fx": "双窗内小字不缩放，RISE 单独放大，33.72 横切换 NOISE，34.64 拆成两行错位，35.44 让字退尽。"
+    },
+    {
+      "id": "L04",
+      "start": 36.08,
+      "end": 38.04,
+      "line": "with the chime of sweet Melody",
+      "role": "【动态主词】",
+      "main": "CHIME / Melody",
+      "sub": "with the / of sweet",
+      "fx": "格栅只在重拍打开。CHIME 占右格，37.08 下排 Melody 经单个矩形遮罩显露，保留首字母大写。"
+    },
+    {
+      "id": "L05",
+      "start": 38.04,
+      "end": 40.32,
+      "line": "we've sung before.",
+      "role": "【动态主词】",
+      "main": "SUNG / BEFORE.",
+      "sub": "we've",
+      "fx": "前 1.28 秒整句作静态矩阵，列窗揭开。39.32 保留中间白实字，两侧暗红描边锁死。"
+    },
+    {
+      "id": "L06",
+      "start": 40.32,
+      "end": 41.96,
+      "line": "Sing it out,",
+      "role": "【动态主词】",
+      "main": "SING / OUT,",
+      "sub": "it",
+      "fx": "SING 从上边裁进，it 贴窄条。41.44 OUT 只冲一次，余帧停住。"
+    },
+    {
+      "id": "L07",
+      "start": 42.76,
+      "end": 44.92,
+      "line": "let the gray give way to clarity,",
+      "role": "【动态主词】",
+      "main": "GRAY / CLARITY,",
+      "sub": "let the / give way / to",
+      "fx": "GRAY 斜落，give way 静态错行。44.12 CLARITY 白字借下方石面窗口升起。"
+    },
+    {
+      "id": "L08",
+      "start": 44.92,
+      "end": 48.52,
+      "line": "there is power in the warmth of every note I breathe.",
+      "role": "【动态主词】",
+      "main": "POWER / WARMTH / NOTE / BREATHE.",
+      "sub": "there is / in the / of every / I",
+      "fx": "首次平铺静止。45.68 POWER、46.20 WARMTH、46.80 NOTE、47.68 BREATHE 依次接替主位，末词沿凸面微胀。"
+    },
+    {
+      "id": "L09",
+      "start": 48.52,
+      "end": 53.64,
+      "line": "I am the rhythm and the dream.",
+      "role": "【动态主词】",
+      "main": "I AM",
+      "sub": "the rhythm and the dream.",
+      "fx": "I 定中，48.96 补 AM，字内是实战预览。49.72 后余句仅作左下小号页脚，避开浮雕。"
+    },
+    {
+      "id": "L10",
+      "start": 53.64,
+      "end": 54.2,
+      "line": "Hear me!",
+      "role": "【动态主词】",
+      "main": "HEAR / ME!",
+      "sub": "",
+      "fx": "53.64–53.80 透视爆字，53.80 让技能露出两帧，53.88 再压左侧，54.00 右侧红字，54.16 卷走。"
+    },
+    {
+      "id": "L11",
+      "start": 55.16,
+      "end": 58.48,
+      "line": "Through the doubts, through the sky that's fading,",
+      "role": "【静态副词】",
+      "main": "",
+      "sub": "Through the doubts, / through the sky that's fading,",
+      "fx": "黑金页左下页注，同一字号，两行固定，不跟人物推进。"
+    },
+    {
+      "id": "L12",
+      "start": 58.48,
+      "end": 61.6,
+      "line": "a bright world lies in wait for me.",
+      "role": "【静态副词】",
+      "main": "",
+      "sub": "a bright world / lies in wait for me.",
+      "fx": "粉白海报左侧标题下，深色字，无入场动画。"
+    },
+    {
+      "id": "L13",
+      "start": 61.6,
+      "end": 64.72,
+      "line": "Every smile, every song awaking,",
+      "role": "【静态副词】",
+      "main": "",
+      "sub": "Every smile, / every song awaking,",
+      "fx": "左下贴边，63.20 换页时维持版面位置与字距，不重新入场。"
+    },
+    {
+      "id": "L14",
+      "start": 64.72,
+      "end": 68.24,
+      "line": "this is our Melody of peace.",
+      "role": "【静态副词】",
+      "main": "",
+      "sub": "this is our Melody of peace.",
+      "fx": "第三页题注保持原始大小写，换装时固定，视觉中心让给白翼。"
+    },
+    {
+      "id": "L15",
+      "start": 68.24,
+      "end": 70,
+      "line": "I'll end the quiet lonely night,",
+      "role": "【静态副词】",
+      "main": "",
+      "sub": "I'll end the quiet lonely night,",
+      "fx": "左下暗色安全区白色小字，避开中心星点，静置一拍组。"
+    },
+    {
+      "id": "L16",
+      "start": 70,
+      "end": 71.84,
+      "line": "I'll paint the dawn with golden light.",
+      "role": "【静态副词】",
+      "main": "",
+      "sub": "I'll paint the dawn with golden light.",
+      "fx": "上一行原位硬换，暖色仅给旋涡里的光丝，字幕不发光。"
+    },
+    {
+      "id": "L17",
+      "start": 71.84,
+      "end": 75.6,
+      "line": "You are my sweetest victory!",
+      "role": "【静态副词】",
+      "main": "",
+      "sub": "You are my sweetest victory!",
+      "fx": "同位置固定，声线延长时不重复做字效。74.32 岩石接管画面，保留小字。"
+    },
+    {
+      "id": "L18",
+      "start": 75.6,
+      "end": 78.6,
+      "line": "Melody!",
+      "role": "【静态副词】",
+      "main": "",
+      "sub": "Melody!",
+      "fx": "下缘单行落款，碎石向心收束时保持静止，进入隧道前清空。"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "pack": "P01",
+      "n": 1,
+      "start": 0,
+      "local": 0,
+      "frame": 0,
+      "ref": "粉标淡入，淡黑",
+      "action": "中心宽 19% 的 ZEYIN × LULU，黑底。0.64 到满亮，2.40 退。",
+      "camera": "正视定机，固定中心",
+      "layers": "黑底 › 桃红双名",
+      "fx": "亮度淡入淡出",
+      "out": "回黑切白卡",
+      "typography": "ZEYIN × LULU",
+      "en": "[Shot 1] Open on pure black. A locked perpendicular camera looks into an unbroken black field. Preserve the timing of the first very small central credit in <Video 1> by reserving a clean horizontal pocket at mid-height. Leave the entire pocket empty for the compositor. Let absolute silence and the lack of movement establish scale. Maintain the black level all the way to the first change of card.",
+      "end": 3,
+      "out_frame": 75,
+      "frames": 75,
+      "timecode": "00:00.000–00:03.000",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Dip fully to black.",
+      "reference_frame": {
+        "sec": 1.64,
+        "frame": 41
+      }
+    },
+    {
+      "id": "S02",
+      "pack": "P01",
+      "n": 2,
+      "start": 3,
+      "local": 3,
+      "frame": 75,
+      "ref": "小型提示牌定住",
+      "action": "白色星铃单独出现，占高 16%，3.40 满亮，4.60 起淡黑。",
+      "camera": "固定，无缩放",
+      "layers": "黑底 › 07_Bell",
+      "fx": "交替静卡",
+      "out": "5.00 黑，5.08 起光",
+      "typography": "",
+      "en": "[Shot 2] At 00:03.000, keep the same black field for a second static identity beat. Reserve a narrower vertical slot on precisely the previous center. Hold the surface evenly black while the separate white token will be present. Avoid lens reflections, decorative specks, writing and any source symbols. End on two black frames. A distant low vibration starts only after that pause.",
+      "end": 5.08,
+      "out_frame": 127,
+      "frames": 52,
+      "timecode": "00:03.000–00:05.080",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Fade out the token and admit light from the upper depth.",
+      "reference_frame": {
+        "sec": 4,
+        "frame": 100
+      }
+    },
+    {
+      "id": "S03",
+      "pack": "P01",
+      "n": 3,
+      "start": 5.08,
+      "local": 5.08,
+      "frame": 127,
+      "ref": "俯看黑色碎石，左右刺片有视差",
+      "action": "远端灰白，近处黑曜岩密集。伏在石间的熔岩魔龙背鳞划出暗红细线。小铃星居中。",
+      "camera": "28mm 感，俯角 25°，沿 Z 缓推 13%，下沿前景较快",
+      "layers": "顶光雾 › 鳞床 › 近刺 › 07_Bell",
+      "fx": "顶光渐现，遮幅合至 2.33∶1",
+      "out": "不断景换标",
+      "typography": "",
+      "en": "[Shot 3] At 00:05.080, fade up on a packed field of overlapping black plates beneath a pale strip of distant light. Borrow the ridges of <Subject 1> for the broken terrain. Only a few incised seams show a deep crimson interior. Look down slightly along the plane and glide forward at walking speed. The horizon hardly moves. A forked spike rises from low center and slides beneath the viewer as a second enormous wedge enters from the upper right. Gentle granular ticks travel across the stereo field. Keep a small calm area in the middle.",
+      "end": 8.48,
+      "out_frame": 212,
+      "frames": 85,
+      "timecode": "00:05.080–00:08.480",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Replace the token directly while the tracking move continues.",
+      "reference_frame": {
+        "sec": 6.8,
+        "frame": 170
+      }
+    },
+    {
+      "id": "S04",
+      "pack": "P01",
+      "n": 4,
+      "start": 8.48,
+      "local": 8.48,
+      "frame": 212,
+      "ref": "字标瞬换，碎石仍连续前进",
+      "action": "铃星换窄白 ZEYIN，宽 11%。黑刺从画面下方掠出，保持纵深。",
+      "camera": "延续原轴，推进再加 9%，不滚转",
+      "layers": "鳞床 › 刺片 › 白字",
+      "fx": "前景擦边，标记硬替换",
+      "out": "10.56 以网格截停",
+      "typography": "ZEYIN",
+      "en": "[Shot 4] At 00:08.480, continue over exactly the same terrain with a sudden change of editorial emphasis at center. A short ridge crosses the lower border while the distant haze stays pinned at the top. Wind scrapes over the facets. A fine orange reflection moves from a left shard onto the right blade, then disappears. Keep the white top light soft and let the nearest blacks become denser. Preserve the axis and speed as the field approaches the repeated pattern cue. Let the last few grains move past the frame before the cut. At local 00:10.560, hold the last image without further action until 00:11.000. This still tail is an editing handle.",
+      "end": 10.56,
+      "out_frame": 264,
+      "frames": 52,
+      "timecode": "00:08.480–00:10.560",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Interrupt the drift with staggered rows of symbols.",
+      "reference_frame": {
+        "sec": 9.36,
+        "frame": 234
+      }
+    },
+    {
+      "id": "S05",
+      "pack": "P02",
+      "n": 1,
+      "start": 10.56,
+      "local": 0,
+      "frame": 264,
+      "ref": "白徽记隔行填满",
+      "action": "盾与雪晶在 7×4 格错列，2 帧一行，最后两帧合成整墙。",
+      "camera": "底片续推，标记屏幕锁定",
+      "layers": "黑鳞 › armor / frost 排列",
+      "fx": "行遮罩",
+      "out": "黑白阈值",
+      "typography": "",
+      "en": "[Shot 1] Rows of light travel in opposite directions across a black mineral bed. Preserve the quick increase in screen density from <Video 1>. Leave a flat unmarked surface for the aligned alternating symbols. A dry series of clicks accelerates.",
+      "end": 10.96,
+      "out_frame": 274,
+      "frames": 10,
+      "timecode": "00:10.560–00:10.960",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Threshold the stone field to hard black and white.",
+      "reference_frame": {
+        "sec": 10.84,
+        "frame": 271
+      }
+    },
+    {
+      "id": "S06",
+      "pack": "P02",
+      "n": 2,
+      "start": 10.96,
+      "local": 0.4,
+      "frame": 274,
+      "ref": "右侧大期号，左下两小行",
+      "action": "右边 58% 留给 04，左下固定两行 ZEYIN 与 SKINS。",
+      "camera": "平面定机，图像压黑",
+      "layers": "高反差岩床 › 左小字 › 右红字",
+      "fx": "字块硬入",
+      "out": "底部红条上扫",
+      "typography": "04 / ZEYIN / SKINS",
+      "en": "[Shot 2] At 00:00.400, cut to a nearly monochrome field, its brightest ridge in the upper left. Drop the entire right half to near black for the large edition numeral. Keep the lower left still. A single deep knock takes over.",
+      "end": 11.28,
+      "out_frame": 282,
+      "frames": 8,
+      "timecode": "00:10.960–00:11.280",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Swipe red upwards from below.",
+      "reference_frame": {
+        "sec": 11.16,
+        "frame": 279
+      }
+    },
+    {
+      "id": "S07",
+      "pack": "P02",
+      "n": 3,
+      "start": 11.28,
+      "local": 0.72,
+      "frame": 282,
+      "ref": "红色满屏再反相，标志收至中央",
+      "action": "11.36 红底黑双名，11.40 黑底红双名，11.68 消失。",
+      "camera": "平面，无镜头推进",
+      "layers": "底色 › 双名",
+      "fx": "两次极性切换",
+      "out": "11.72 纵向拉丝",
+      "typography": "ZEYIN × LULU",
+      "en": "[Shot 3] At 00:00.720, a solid vermilion plane moves rapidly up from the lower border, reaches the top, then cuts to charcoal. Keep the central wordmark space blank. Vertical red streaks rise behind that space and distort into a fine comb. Hear a very short rising suction.",
+      "end": 11.88,
+      "out_frame": 297,
+      "frames": 15,
+      "timecode": "00:11.280–00:11.880",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Turn red streaks into bright lines at the corridor edges.",
+      "reference_frame": {
+        "sec": 11.48,
+        "frame": 287
+      }
+    },
+    {
+      "id": "S08",
+      "pack": "P02",
+      "n": 4,
+      "start": 11.88,
+      "local": 1.32,
+      "frame": 297,
+      "ref": "迎光穿过棱柱峡谷",
+      "action": "四向雷的折臂长成黑亮锋面，银白反光顺红色裂隙反向流。",
+      "camera": "18mm 广角急推，轻微向右偏航后回正",
+      "layers": "远光 › season 折臂晶体 › 近景反光",
+      "fx": "纵深穿行",
+      "out": "15.00 网点撞切",
+      "typography": "",
+      "en": "[Shot 4] At 00:01.320, rush forward between converging blades. Transfer the bent arms of <Subject 1> into rigid black glass buttresses, one reaching into each quadrant. Red underlighting breaks through the cracks. Aim for the white distance just above center. A near blade briefly hides that light. Drift a little right around it and level out. Metallic scrapes pass left and right while the corridor speeds up.",
+      "end": 15,
+      "out_frame": 375,
+      "frames": 78,
+      "timecode": "00:11.880–00:15.000",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Catch the white source in a vertical smear.",
+      "reference_frame": {
+        "sec": 12.96,
+        "frame": 324
+      }
+    },
+    {
+      "id": "S09",
+      "pack": "P02",
+      "n": 5,
+      "start": 15,
+      "local": 4.44,
+      "frame": 375,
+      "ref": "竖条拉断，网点闪出",
+      "action": "15.04 白红拉丝，15.12 压黑，15.20 两帧红网点。",
+      "camera": "沿原轴急停",
+      "layers": "晶体 › 垂直像素列 › 网点层",
+      "fx": "纵向置换",
+      "out": "15.24 硬切",
+      "typography": "",
+      "en": "[Shot 5] At 00:04.440, stretch the ridge vertically into white filaments. Collapse them into black, expose a red halftone silhouette for two frames and cut on the crackle.",
+      "end": 15.24,
+      "out_frame": 381,
+      "frames": 6,
+      "timecode": "00:15.000–00:15.240",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Cut through two frames of red halftone.",
+      "reference_frame": {
+        "sec": 15.04,
+        "frame": 376
+      }
+    },
+    {
+      "id": "S10",
+      "pack": "P02",
+      "n": 6,
+      "start": 15.24,
+      "local": 4.68,
+      "frame": 381,
+      "ref": "碎片场斜掠",
+      "action": "转为低空贴地冲入，黑钢碎片从右上扫向左下，中心不断更换前景。",
+      "camera": "低位前移叠横移，近物强运动模糊",
+      "layers": "碎片场 › 近景闪边",
+      "fx": "速度突变",
+      "out": "16.80 白矩形",
+      "typography": "",
+      "en": "[Shot 6] At 00:04.680, dive into a bed of smaller blackened silver plates. Truck quickly to the right while moving forward just above their edges. Reflections race diagonally towards the lower left. Short collisions build into a harsh rolling rattle. Do not introduce a horizon or people.",
+      "end": 16.8,
+      "out_frame": 420,
+      "frames": 39,
+      "timecode": "00:15.240–00:16.800",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Break open two white rectangles from the right.",
+      "reference_frame": {
+        "sec": 15.88,
+        "frame": 397
+      }
+    },
+    {
+      "id": "S11",
+      "pack": "P02",
+      "n": 7,
+      "start": 16.8,
+      "local": 6.24,
+      "frame": 420,
+      "ref": "白块与两排巨字，红笔横划",
+      "action": "16.88 上行 ZEYIN，16.96 下行 LULU。17.16 女王鞭梢画红斜钩。",
+      "camera": "底片不断平移，字层左移 0.14W",
+      "layers": "碎片 › 白窗 › 双行字 › 红鞭轨迹",
+      "fx": "矩形裁切和描边揭示",
+      "out": "17.52 反白",
+      "typography": "ZEYIN / LULU",
+      "en": "[Shot 7] At 00:06.240, a rectangular flare breaks into the right two thirds of the composition. Preserve lateral movement underneath. Drop exposure in two offset horizontal lanes for the separately set titles. A quick whip crack accompanies a single scarlet slash following the diagonal between the lanes.",
+      "end": 17.52,
+      "out_frame": 438,
+      "frames": 18,
+      "timecode": "00:16.800–00:17.520",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Invert in two frames.",
+      "reference_frame": {
+        "sec": 17.32,
+        "frame": 433
+      }
+    },
+    {
+      "id": "S12",
+      "pack": "P02",
+      "n": 8,
+      "start": 17.52,
+      "local": 6.96,
+      "frame": 438,
+      "ref": "反白后主标退至左侧",
+      "action": "白块 2 帧；双名缩到左侧 23% 宽，底沿横向重复。",
+      "camera": "底片滑行至右边黑牌遮头",
+      "layers": "断片 › 小标 › 底纹",
+      "fx": "负片硬切，整组左移",
+      "out": "亮边匹配第一块盾",
+      "typography": "ZEYIN × LULU",
+      "en": "[Shot 8] At 00:06.960, white rectangles snap across the foreground, exposing a dark strip at screen left. The camera still skims the broken plates. A single large flat object with a clean silver edge moves into the lens from the right. Let its reflection fill the bottom diagonal and carry a low metallic ring across the cut. At local 00:07.880, hold the last image without further action until 00:08.000. This still tail is an editing handle.",
+      "end": 18.44,
+      "out_frame": 461,
+      "frames": 23,
+      "timecode": "00:17.520–00:18.440",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Match the silver edge to the rim of the shield.",
+      "reference_frame": {
+        "sec": 18,
+        "frame": 450
+      }
+    },
+    {
+      "id": "S13",
+      "pack": "P03",
+      "n": 1,
+      "start": 18.44,
+      "local": 0,
+      "frame": 461,
+      "ref": "凸起金属边贴镜，亮线往左下滑",
+      "action": "盾牌铆钉只露三颗。截面分暗镍底、银面、红反光。",
+      "camera": "100mm 微距感，向右上斜移，焦点从下沿过到中线",
+      "layers": "暗雾 › armor 浮雕 › 银边光",
+      "fx": "浅景深滑轨",
+      "out": "19.12 竖列错位",
+      "typography": "",
+      "en": "[Shot 1] Skim a gunmetal surface at an almost grazing angle. The raised rim of <Subject 1> fills the lower diagonal. Three rivets glide towards the lower left as the camera trucks slightly up and right. The far edge falls out of focus. A hairline of silver light runs along the embossing with a quiet rasp.",
+      "end": 19.12,
+      "out_frame": 478,
+      "frames": 17,
+      "timecode": "00:18.440–00:19.120",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Split into narrow vertical strips.",
+      "reference_frame": {
+        "sec": 18.88,
+        "frame": 472
+      }
+    },
+    {
+      "id": "S14",
+      "pack": "P03",
+      "n": 2,
+      "start": 19.12,
+      "local": 0.68,
+      "frame": 478,
+      "ref": "纵向数据断裂后露侧缘",
+      "action": "3 帧切列，19.28 显出雪晶侧壁，透出深红釉层。",
+      "camera": "绕竖轴右移 14°，中景深",
+      "layers": "暗底 › frost 侧壁 › 分列遮罩",
+      "fx": "切片错行",
+      "out": "同物体切远",
+      "typography": "",
+      "en": "[Shot 2] At 00:00.680, stagger thin vertical slices of the plate. Reassemble them around the silver branches of <Subject 2>, almost edge on. Orbit right through a small arc, revealing the dark thickness of the tile and crimson enamel under its polished face. A brittle click resolves into a small chime.",
+      "end": 19.88,
+      "out_frame": 497,
+      "frames": 19,
+      "timecode": "00:19.120–00:19.880",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Cut out to reveal the whole tile.",
+      "reference_frame": {
+        "sec": 19.6,
+        "frame": 490
+      }
+    },
+    {
+      "id": "S15",
+      "pack": "P03",
+      "n": 3,
+      "start": 19.88,
+      "local": 1.44,
+      "frame": 497,
+      "ref": "单枚方章由侧转正",
+      "action": "雪晶浮在偏左黑牌，背缘朝左，正面旋到接近观众。",
+      "camera": "机位固定，牌面偏航约 58°→12°，焦点锁雪芯",
+      "layers": "雾 › 黑牌 › frost › 划光",
+      "fx": "实体转台",
+      "out": "20.80 横撕换芯",
+      "typography": "",
+      "en": "[Shot 3] At 00:01.440, cut wide enough to see all four rounded corners of the suspended tile. Hold the camera steady while <Subject 2> turns towards the viewer around its vertical axis. The six silver branches become readable one after another. Let the reflection subside and hear a detent lock.",
+      "end": 20.8,
+      "out_frame": 520,
+      "frames": 23,
+      "timecode": "00:19.880–00:20.800",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Tear horizontally into the next emblem.",
+      "reference_frame": {
+        "sec": 20.6,
+        "frame": 515
+      }
+    },
+    {
+      "id": "S16",
+      "pack": "P03",
+      "n": 4,
+      "start": 20.8,
+      "local": 2.36,
+      "frame": 520,
+      "ref": "换图形，四周邻牌依次入画",
+      "action": "中心改为四季雷，露出左右邻牌，21.76 已见成行排列。",
+      "camera": "50mm 沿轴后撤，中心占高 78%→23%",
+      "layers": "雾 › 方牌行列 › season",
+      "fx": "横切 1 帧，后撤加速",
+      "out": "21.80 换低角度",
+      "typography": "",
+      "en": "[Shot 4] At 00:02.360, a thin horizontal tear replaces the central relief with <Subject 3>. Pull back along its normal. Two adjacent plates enter from opposite sides and then further rows become visible above and below. Keep the four broken lightning arms legible and the outer tiles soft. The air rush rises in pitch.",
+      "end": 21.8,
+      "out_frame": 545,
+      "frames": 25,
+      "timecode": "00:20.800–00:21.800",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Snap down to table height.",
+      "reference_frame": {
+        "sec": 21.2,
+        "frame": 530
+      }
+    },
+    {
+      "id": "S17",
+      "pack": "P03",
+      "n": 5,
+      "start": 21.8,
+      "local": 3.36,
+      "frame": 545,
+      "ref": "低角度后撤，成排方牌变清晰",
+      "action": "前下方火苗，中上方雷纹，左侧音符；焦点由前牌移到中排。",
+      "camera": "贴台面向后上方升，焦平面推进约一排",
+      "layers": "多排暗牌 › burn / season / chorus › 边光",
+      "fx": "移焦，近物让路",
+      "out": "23.40 提白反切",
+      "typography": "",
+      "en": "[Shot 5] At 00:03.360, cut down to table height. The flame of <Subject 4> dominates the nearest lower plate while <Subject 3> sits higher. The notes of <Subject 5> catch light on the left. Float backwards and rise gently. Pull focus from the flame to the next row. A loose chain of small metal taps slows down.",
+      "end": 23.4,
+      "out_frame": 585,
+      "frames": 40,
+      "timecode": "00:21.800–00:23.400",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Reverse into the white graphic array.",
+      "reference_frame": {
+        "sec": 22.92,
+        "frame": 573
+      }
+    },
+    {
+      "id": "S18",
+      "pack": "P03",
+      "n": 6,
+      "start": 23.4,
+      "local": 4.96,
+      "frame": 585,
+      "ref": "白方阵两圈急退并悬停",
+      "action": "内 8 外 12，外围 23.56 入画。白底黑技能，留出中空菱形，24.04 后小幅续退。",
+      "camera": "快速轴向抽远后缓出",
+      "layers": "碎片隧道 › 20 格技能阵",
+      "fx": "径向缩小",
+      "out": "24.80 两帧横噪",
+      "typography": "",
+      "en": "[Shot 6] At 00:04.960, reverse abruptly into a radial field of fragments. Pull away from the open center fast, then decelerate almost to rest. Leave the inner diamond and twenty tile positions available for the graphic pass. At the exit, horizontal slivers momentarily replace the depth. A rattling release ends in a short hiss.",
+      "end": 24.88,
+      "out_frame": 622,
+      "frames": 37,
+      "timecode": "00:23.400–00:24.880",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Scramble horizontally for two frames.",
+      "reference_frame": {
+        "sec": 24.08,
+        "frame": 602
+      }
+    },
+    {
+      "id": "S19",
+      "pack": "P03",
+      "n": 7,
+      "start": 24.88,
+      "local": 6.44,
+      "frame": 622,
+      "ref": "黑白石床被黑条分隔",
+      "action": "上右、下左做对角留黑，静置一拍，不加字幕。",
+      "camera": "锁机，前后焦微移",
+      "layers": "黑白石床 › 两块纯黑窗",
+      "fx": "卡住节拍",
+      "out": "26.00 回红晶",
+      "typography": "",
+      "en": "[Shot 7] At 00:06.440, cut to desaturated gravel, split by matte black fields at lower left and upper right. Hold the framing immobile. Allow only a tiny change in focus across the middle row of stones. The sound drops to a low filtered vibration before the first vocal space. At local 00:07.560, hold the last image without further action until 00:08.000. This still tail is an editing handle.",
+      "end": 26,
+      "out_frame": 650,
+      "frames": 28,
+      "timecode": "00:24.880–00:26.000",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Cut on the return of red.",
+      "reference_frame": {
+        "sec": 25.56,
+        "frame": 639
+      }
+    },
+    {
+      "id": "S20",
+      "pack": "P04",
+      "n": 1,
+      "start": 26,
+      "local": 0,
+      "frame": 650,
+      "ref": "黑红晶簇居中，字晚进",
+      "action": "尖晶占中下部，先空 11 帧。26.44 DRAW 向左滑 0.24W，26.72 右下出现 me，二者均停。",
+      "camera": "缓推 5%，背景独立",
+      "layers": "纯黑 › 折晶 › 红字",
+      "fx": "水平位移 5 帧，副字静置",
+      "out": "27.20 下沿红块顶入",
+      "typography": "DRAW / me",
+      "en": "[Shot 1] Cut to one black crystal cluster low in the center. A long silver facet points up between two shorter red ones. Let the cluster breathe alone for eleven frames. Push in by five percent while a thin red reflection moves from right to left across the upper third. Keep upper left and lower right open for the two contrasting text sizes. A single glass tick marks the reflection.",
+      "end": 27.28,
+      "out_frame": 682,
+      "frames": 32,
+      "timecode": "00:26.000–00:27.280",
+      "lyric_ids": [
+        "L01"
+      ],
+      "type_ids": [
+        "T01",
+        "T02"
+      ],
+      "roles": [
+        "【动态主词】",
+        "【静态副词】"
+      ],
+      "exit_en": "Raise the lower red panel into the next page.",
+      "reference_frame": {
+        "sec": 27,
+        "frame": 675
+      }
+    },
+    {
+      "id": "S21",
+      "pack": "P04",
+      "n": 2,
+      "start": 27.28,
+      "local": 1.28,
+      "frame": 682,
+      "ref": "双栏雪峰，巨字从下缘露出",
+      "action": "左栏灰色龙脊，右栏赤色近景。to the 锚在左上，LIGHT 由底部露出 0.6H。",
+      "camera": "锁定双窗，右图缓向左 4%",
+      "layers": "灰底 › 双窗龙脊 › 主字 › 底部细线",
+      "fx": "裁切揭示 6 帧",
+      "out": "白色字形放满屏",
+      "typography": "to the / LIGHT",
+      "en": "[Shot 2] At 00:01.280, snap into a split poster. Two crops of the same serrated ridge sit in adjacent windows, broad grey left and narrow oxblood right. Lock the dividing rule upright. Slide the right photograph a few percent left while leaving the left one motionless. A low thud accompanies the lower boundary opening.",
+      "end": 28.16,
+      "out_frame": 704,
+      "frames": 22,
+      "timecode": "00:27.280–00:28.160",
+      "lyric_ids": [
+        "L01"
+      ],
+      "type_ids": [
+        "T03",
+        "T04"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Enlarge the white knockout.",
+      "reference_frame": {
+        "sec": 27.76,
+        "frame": 694
+      }
+    },
+    {
+      "id": "S22",
+      "pack": "P04",
+      "n": 3,
+      "start": 28.16,
+      "local": 2.16,
+      "frame": 704,
+      "ref": "超大白负形擦满",
+      "action": "LIGHT 放大至 340%，以字腔漏出下一镜黑石。",
+      "camera": "平面快速放大",
+      "layers": "黑石 › 负形白层",
+      "fx": "3 帧字形遮罩",
+      "out": "切回石床",
+      "typography": "LIGHT",
+      "en": "[Shot 3] At 00:02.160, an off-white shutter fills the picture in three frames. Leave its interior blank for the stencil. A short dry snap punctuates the white.",
+      "end": 28.28,
+      "out_frame": 707,
+      "frames": 3,
+      "timecode": "00:28.160–00:28.280",
+      "lyric_ids": [
+        "L01"
+      ],
+      "type_ids": [
+        "T04"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Clear the screen to dark stone.",
+      "reference_frame": {
+        "sec": 28.2,
+        "frame": 705
+      }
+    },
+    {
+      "id": "S23",
+      "pack": "P04",
+      "n": 4,
+      "start": 28.28,
+      "local": 2.28,
+      "frame": 707,
+      "ref": "字卡退尽，重新落入晶床",
+      "action": "左上红边晶片压入画框，其余暗石只反一点光。",
+      "camera": "小幅俯冲接急停",
+      "layers": "矿床 › 左上刀锋",
+      "fx": "空画喘息",
+      "out": "黑色横版压下",
+      "typography": "",
+      "en": "[Shot 4] At 00:02.280, dive gently over a nearly black bed of chips with a single bright red-edged wedge in the upper left. Allow a sparse chain of highlights to carry the eye towards center. Leave the rest dark. A thin wind rises and falls as the camera settles.",
+      "end": 29.16,
+      "out_frame": 729,
+      "frames": 22,
+      "timecode": "00:28.280–00:29.160",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Drop a black header over the frame.",
+      "reference_frame": {
+        "sec": 28.8,
+        "frame": 720
+      }
+    },
+    {
+      "id": "S24",
+      "pack": "P04",
+      "n": 5,
+      "start": 29.16,
+      "local": 3.16,
+      "frame": 729,
+      "ref": "横条窗口逐步换位",
+      "action": "let the 置顶左。29.64 CLOUDS 从右下边界抬进。下方细线固定，背景不跟字动。",
+      "camera": "画面固定，横窗高 0.22H→0.43H",
+      "layers": "黑卡 › 红晶窗 › 文字",
+      "fx": "矩形开窗",
+      "out": "30.04 白条横切",
+      "typography": "let the / CLOUDS",
+      "en": "[Shot 5] At 00:03.160, open a horizontal slit on one glossy crimson fin. Expand the slit upwards, keeping a quiet header at upper left and a broad uninterrupted block at lower right. The camera is locked perpendicular to the design. A mechanical slide comes to an audible stop.",
+      "end": 30.04,
+      "out_frame": 751,
+      "frames": 22,
+      "timecode": "00:29.160–00:30.040",
+      "lyric_ids": [
+        "L02"
+      ],
+      "type_ids": [
+        "T05",
+        "T06"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Wipe left with a white strip.",
+      "reference_frame": {
+        "sec": 29.84,
+        "frame": 746
+      }
+    },
+    {
+      "id": "S25",
+      "pack": "P04",
+      "n": 6,
+      "start": 30.04,
+      "local": 4.04,
+      "frame": 751,
+      "ref": "白色粗横画跨屏",
+      "action": "白带由右向左扫过，be 从出现在带上到随换版消失均不单独动。",
+      "camera": "无透视，白带横移 1.1W",
+      "layers": "上一版 › 白横带 › 黑色小字",
+      "fx": "条带擦除",
+      "out": "30.60 右侧竖版",
+      "typography": "be",
+      "en": "[Shot 6] At 00:04.040, a broad ivory strip travels briskly from right to left across the bands. Two narrower horizontal slots stay visible behind it. Keep their edges exactly parallel, with no perspective. Hear a brief swipe followed by a muted stop.",
+      "end": 30.6,
+      "out_frame": 765,
+      "frames": 14,
+      "timecode": "00:30.040–00:30.600",
+      "lyric_ids": [
+        "L02"
+      ],
+      "type_ids": [
+        "T06",
+        "T07"
+      ],
+      "roles": [
+        "【动态主词】",
+        "【静态副词】"
+      ],
+      "exit_en": "Exchange the white band for a vertical column.",
+      "reference_frame": {
+        "sec": 30.2,
+        "frame": 755
+      }
+    },
+    {
+      "id": "S26",
+      "pack": "P04",
+      "n": 7,
+      "start": 30.6,
+      "local": 4.6,
+      "frame": 765,
+      "ref": "竖排大字留在右侧，左下小字",
+      "action": "LIFTED. 沿右侧旋转 90° 的排版整体左入，31.00 后静止；左下只重复 let the。",
+      "camera": "锁机，图窗向左匀移",
+      "layers": "顶部窄窗 › 深灰底 › 竖字及微字",
+      "fx": "整版左移，7 帧缓出",
+      "out": "31.64 白刃接走",
+      "typography": "LIFTED. / let the",
+      "en": "[Shot 7] At 00:04.600, keep the right fifth clear as a narrow poster column. A shallow landscape window retreats to the upper left. Let the moving edge stop with a light metallic tap and hold the composition long enough for the separately typeset vertical word to read.",
+      "end": 31.64,
+      "out_frame": 791,
+      "frames": 26,
+      "timecode": "00:30.600–00:31.640",
+      "lyric_ids": [
+        "L02"
+      ],
+      "type_ids": [
+        "T08"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Let silver blades overtake the frame.",
+      "reference_frame": {
+        "sec": 31.2,
+        "frame": 780
+      }
+    },
+    {
+      "id": "S27",
+      "pack": "P04",
+      "n": 8,
+      "start": 31.64,
+      "local": 5.64,
+      "frame": 791,
+      "ref": "白红刀片掠过，留出空拍",
+      "action": "银白鞭梢和红色羽片从左下飞向右上，中央留空。",
+      "camera": "近景固定，物体划过",
+      "layers": "暗底 › 细小火星 › 掠镜刀片",
+      "fx": "同向匹配",
+      "out": "32.76 双窗切入",
+      "typography": "",
+      "en": "[Shot 8] At 00:05.640, cut extremely close to a spray of silver and red slivers. They pass diagonally from lower left to upper right in several distinct depth planes. Focus stays on the middle blade. The nearest strip is soft, and a bright sweeping hiss leads into the next layout. At local 00:06.760, hold the last image without further action until 00:07.000. This still tail is an editing handle.",
+      "end": 32.76,
+      "out_frame": 819,
+      "frames": 28,
+      "timecode": "00:31.640–00:32.760",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Split into two upright windows.",
+      "reference_frame": {
+        "sec": 32.12,
+        "frame": 803
+      }
+    },
+    {
+      "id": "S28",
+      "pack": "P05",
+      "n": 1,
+      "start": 32.76,
+      "local": 0,
+      "frame": 819,
+      "ref": "双窗并排，轮廓字作背景",
+      "action": "两竖窗自中线向外拉开。We can 固定，RISE 放至 118%，两侧只留暗红描边。",
+      "camera": "双窗反向平移，中心定机",
+      "layers": "暗红线字 › 两图窗 › 实字",
+      "fx": "窗间距展开；主词放大",
+      "out": "33.64 开始横擦",
+      "typography": "We can / RISE",
+      "en": "[Shot 1] Two upright windows open from a central seam. One shows a silver blade and one a black ridge. Separate the windows horizontally with a precise opposing slide, leaving a flat black strip across their middle. A clipped double click accompanies the split. Keep the dark outer margins even for the outline repeats.",
+      "end": 33.72,
+      "out_frame": 843,
+      "frames": 24,
+      "timecode": "00:32.760–00:33.720",
+      "lyric_ids": [
+        "L03"
+      ],
+      "type_ids": [
+        "T09",
+        "T10"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Separate the windows towards the margins.",
+      "reference_frame": {
+        "sec": 33.24,
+        "frame": 831
+      }
+    },
+    {
+      "id": "S29",
+      "pack": "P05",
+      "n": 2,
+      "start": 33.72,
+      "local": 0.96,
+      "frame": 843,
+      "ref": "字横向断裂后恢复在空板",
+      "action": "图窗退到左右边缘。above the 静排，NOISE 水平切成三片，2 帧内归中。",
+      "camera": "黑卡正视，侧窗外滑",
+      "layers": "两侧景片 › 中央黑板 › 红字",
+      "fx": "水平错层 ±0.032W",
+      "out": "34.64 放大撞切",
+      "typography": "above the / NOISE",
+      "en": "[Shot 2] At 00:00.960, the photographic windows escape towards opposite edges. Hold a matte charcoal center. Three narrow horizontal displacements briefly step sideways and realign. A low electric crackle resolves immediately.",
+      "end": 34.64,
+      "out_frame": 866,
+      "frames": 23,
+      "timecode": "00:33.720–00:34.640",
+      "lyric_ids": [
+        "L03"
+      ],
+      "type_ids": [
+        "T11",
+        "T12"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Punch the typography forward.",
+      "reference_frame": {
+        "sec": 34.16,
+        "frame": 854
+      }
+    },
+    {
+      "id": "S30",
+      "pack": "P05",
+      "n": 3,
+      "start": 34.64,
+      "local": 1.88,
+      "frame": 866,
+      "ref": "前景红字上下错排，后层白字对角",
+      "action": "NOISE 字母奇偶上下相差 0.19H，后层 ZEYIN 和 LULU 对角排列。",
+      "camera": "白字层推进 8%，前排 4 帧分离",
+      "layers": "黑底 › 白标题 › 盘鞭 › 红词",
+      "fx": "按字奇偶分组",
+      "out": "35.44 红字整层抽掉",
+      "typography": "NOISE / ZEYIN / LULU",
+      "en": "[Shot 3] At 00:01.880, cut to two white fields on opposing corners. Between them, a blurred coil of black leather enters obliquely. Push a little closer, moving the rear layer more slowly than the foreground. Leave the broad central band free to receive the split red lettering. A soft double impact sounds.",
+      "end": 35.44,
+      "out_frame": 886,
+      "frames": 20,
+      "timecode": "00:34.640–00:35.440",
+      "lyric_ids": [
+        "L03"
+      ],
+      "type_ids": [
+        "T12"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Remove red in a single frame.",
+      "reference_frame": {
+        "sec": 35.12,
+        "frame": 878
+      }
+    },
+    {
+      "id": "S31",
+      "pack": "P05",
+      "n": 4,
+      "start": 35.44,
+      "local": 2.68,
+      "frame": 886,
+      "ref": "黑色扭曲物贯穿对角，文字退场",
+      "action": "盘鞭粉穗只保留一丝红，黑色扭绳从中下扫向右上；无歌词。",
+      "camera": "由虚转实，向右跟移",
+      "layers": "对角白字 › whip 盘鞭 › 柔焦",
+      "fx": "跟物移焦",
+      "out": "36.08 四格切分",
+      "typography": "ZEYIN / LULU",
+      "en": "[Shot 4] At 00:02.680, bring <Subject 1> into clear focus. Its spiral handle and tassel sweep up and right, crossing a nearly black field. Follow with a short rightward truck. Let the leather unwind just enough to produce a soft snap.",
+      "end": 36.08,
+      "out_frame": 902,
+      "frames": 16,
+      "timecode": "00:35.440–00:36.080",
+      "lyric_ids": [
+        "L03"
+      ],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Cut into four cells.",
+      "reference_frame": {
+        "sec": 35.68,
+        "frame": 892
+      }
+    },
+    {
+      "id": "S32",
+      "pack": "P05",
+      "n": 5,
+      "start": 36.08,
+      "local": 3.32,
+      "frame": 902,
+      "ref": "棋盘四格散字，图窗斜对角",
+      "action": "左下 with the 不动，右下 CHIME 从窄窗放出。上格各保留一幅黑白山脊。",
+      "camera": "正视，格线水平后垂直交替",
+      "layers": "两黑窗 › 两景窗 › 固定副字 › 主字",
+      "fx": "一次格栅揭示",
+      "out": "36.72 版面上移",
+      "typography": "with the / CHIME",
+      "en": "[Shot 5] At 00:03.320, four flat quadrants replace the coil. Two carry monochrome crags on opposing corners. Hold the other cells solid black. Open one right-hand cell horizontally and stop decisively. A clear tuned chime rings above the quiet friction of paper.",
+      "end": 36.72,
+      "out_frame": 918,
+      "frames": 16,
+      "timecode": "00:36.080–00:36.720",
+      "lyric_ids": [
+        "L04"
+      ],
+      "type_ids": [
+        "T13",
+        "T14"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Advance the grid straight up.",
+      "reference_frame": {
+        "sec": 36.52,
+        "frame": 913
+      }
+    },
+    {
+      "id": "S33",
+      "pack": "P05",
+      "n": 6,
+      "start": 36.72,
+      "local": 3.96,
+      "frame": 918,
+      "ref": "上小图，下方长词",
+      "action": "左上山脊，右上 of sweet；37.08 用裁剪框从左至右显出 Melody，字距固定。",
+      "camera": "整版上移 0.44H 后停",
+      "layers": "山脊小图 › 黑底 › 文案",
+      "fx": "单遮罩 9 帧",
+      "out": "37.84 版面切向左",
+      "typography": "of sweet / Melody",
+      "en": "[Shot 6] At 00:03.960, slide the entire board up by just under half its height. A single photograph remains in the upper left. Lock the lower black panel for one long word. A light travels precisely along the lower boundary and goes out. The chime decays across the transition.",
+      "end": 38.04,
+      "out_frame": 951,
+      "frames": 33,
+      "timecode": "00:36.720–00:38.040",
+      "lyric_ids": [
+        "L04"
+      ],
+      "type_ids": [
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "roles": [
+        "【动态主词】",
+        "【静态副词】"
+      ],
+      "exit_en": "Clear to the left.",
+      "reference_frame": {
+        "sec": 37.72,
+        "frame": 943
+      }
+    },
+    {
+      "id": "S34",
+      "pack": "P05",
+      "n": 7,
+      "start": 38.04,
+      "local": 5.28,
+      "frame": 951,
+      "ref": "重复句从左至右铺成黑白墙",
+      "action": "整句做固定错列矩阵。只让列遮罩打开，38.44–39.04 无逐字关键帧。",
+      "camera": "锁机，列窗从左向右",
+      "layers": "黑板 › 静态 5 列 × 4 行文字 › 列遮罩",
+      "fx": "静态副词底纹",
+      "out": "39.12 纵条挖空",
+      "typography": "we've sung before.",
+      "en": "[Shot 7] At 00:05.280, switch to a front-facing near-black printing surface. Reveal five evenly spaced narrow vertical fields in sequence from left to right. Let all the fields settle completely before narrow gaps reopen. The rhythm comes from the shutter, with one dry tick per column. Leave the letterforms to the overlay.",
+      "end": 39.32,
+      "out_frame": 983,
+      "frames": 32,
+      "timecode": "00:38.040–00:39.320",
+      "lyric_ids": [
+        "L05"
+      ],
+      "type_ids": [
+        "T17"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Open alternating columns of black.",
+      "reference_frame": {
+        "sec": 38.76,
+        "frame": 969
+      }
+    },
+    {
+      "id": "S35",
+      "pack": "P05",
+      "n": 8,
+      "start": 39.32,
+      "local": 6.56,
+      "frame": 983,
+      "ref": "白色双行居中，左右红轮廓",
+      "action": "we've 置上边缘，SUNG 左上、BEFORE. 右下，描边副本固定。",
+      "camera": "平面无相机，实心字组后半拍只放大 7%",
+      "layers": "黑板 › 暗红描边 › 白实字",
+      "fx": "中列换权重",
+      "out": "40.32 拆为白色残块",
+      "typography": "we've / SUNG / BEFORE.",
+      "en": "[Shot 8] At 00:06.560, open the central pair of panels into a broad offset staircase, high on the left and low on the right. The outer gutters stay dark. A faint pressure pulse moves towards the viewer while the grid remains square. A low knock punctuates the switch.",
+      "end": 40.32,
+      "out_frame": 1008,
+      "frames": 25,
+      "timecode": "00:39.320–00:40.320",
+      "lyric_ids": [
+        "L05"
+      ],
+      "type_ids": [
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Break the white shapes into slivers.",
+      "reference_frame": {
+        "sec": 39.96,
+        "frame": 999
+      }
+    },
+    {
+      "id": "S36",
+      "pack": "P05",
+      "n": 9,
+      "start": 40.32,
+      "local": 7.56,
+      "frame": 1008,
+      "ref": "碎白字让开中间横景，红字分上下",
+      "action": "白字残块散开；40.72 SING 压上沿，it 在细景条。",
+      "camera": "画面锁定，后景横移 5%",
+      "layers": "黑板 › 横向龙脊窄景 › 字层",
+      "fx": "上下夹合",
+      "out": "41.44 换独词",
+      "typography": "SING / it",
+      "en": "[Shot 9] At 00:07.560, break the pale panel into large vertical stubs. Reveal a single thin landscape strip through their center, with a red shard left and a frosted ridge right. The strip drifts a short distance sideways under two still mattes. A bassy latch closes.",
+      "end": 41.44,
+      "out_frame": 1036,
+      "frames": 28,
+      "timecode": "00:40.320–00:41.440",
+      "lyric_ids": [
+        "L06"
+      ],
+      "type_ids": [
+        "T21",
+        "T22"
+      ],
+      "roles": [
+        "【动态主词】",
+        "【静态副词】"
+      ],
+      "exit_en": "Center the last word on a hard impact.",
+      "reference_frame": {
+        "sec": 40.96,
+        "frame": 1024
+      }
+    },
+    {
+      "id": "S37",
+      "pack": "P05",
+      "n": 10,
+      "start": 41.44,
+      "local": 8.68,
+      "frame": 1036,
+      "ref": "一个大词填满中央",
+      "action": "OUT, 从 78% 到 112% 再落回 100%，总 6 帧，停到切点。",
+      "camera": "虚拟平面直冲",
+      "layers": "横景条 › 中心红字",
+      "fx": "单次过冲",
+      "out": "41.96 切净晶体",
+      "typography": "OUT,",
+      "en": "[Shot 10] At 00:08.680, expose one continuous central field with the ridge still visible above and below it. Deliver a single close impact and freeze the camera immediately. No further pulse follows. At local 00:09.200, hold the last image without further action until 00:10.000. This still tail is an editing handle.",
+      "end": 41.96,
+      "out_frame": 1049,
+      "frames": 13,
+      "timecode": "00:41.440–00:41.960",
+      "lyric_ids": [
+        "L06"
+      ],
+      "type_ids": [
+        "T23"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Remove the words completely.",
+      "reference_frame": {
+        "sec": 41.72,
+        "frame": 1043
+      }
+    },
+    {
+      "id": "S38",
+      "pack": "P06",
+      "n": 1,
+      "start": 41.96,
+      "local": 0,
+      "frame": 1049,
+      "ref": "晶体上下重复，中央暂停",
+      "action": "前段黑红晶尖再现，底沿一条重复画面，整帧不加歌词。",
+      "camera": "缓慢小幅下移，晶体保持中心",
+      "layers": "暗底 › 晶体 › 底部复制条",
+      "fx": "留空拍",
+      "out": "42.76 纵向换版",
+      "typography": "",
+      "en": "[Shot 1] Return to the isolated black crystal. The upper spear carries a single white reflection. Duplicate only the lower tip in a thin slice at the foot of the frame. Ease the view down very slightly. A low breath of air fills the pause.",
+      "end": 42.76,
+      "out_frame": 1069,
+      "frames": 20,
+      "timecode": "00:41.960–00:42.760",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Raise the crystal into a narrow slit.",
+      "reference_frame": {
+        "sec": 42.44,
+        "frame": 1061
+      }
+    },
+    {
+      "id": "S39",
+      "pack": "P06",
+      "n": 2,
+      "start": 42.76,
+      "local": 0.8,
+      "frame": 1069,
+      "ref": "窄景横条，阶梯句从上落下",
+      "action": "上方细长石槽，let the 左对齐。GRAY 下落 0.16H，43.36 give way 固定在第二阶，43.72 to 提前落左下。",
+      "camera": "机位固定，窄窗上推",
+      "layers": "窄景 › 两行静字 › 红重词",
+      "fx": "单词阶梯落位",
+      "out": "44.12 窗口换白",
+      "typography": "let the / GRAY / give way / to",
+      "en": "[Shot 2] At 00:00.800, a narrow band of glossy debris travels upwards and stops near the top. Preserve two offset steps of clear charcoal under it. A small reflected glint drops once between the steps. Keep the surrounding surface flat. A crisp metallic contact marks its landing.",
+      "end": 44.12,
+      "out_frame": 1103,
+      "frames": 34,
+      "timecode": "00:42.760–00:44.120",
+      "lyric_ids": [
+        "L07"
+      ],
+      "type_ids": [
+        "T24",
+        "T25",
+        "T26",
+        "T27"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Reveal the next word through a lower crop.",
+      "reference_frame": {
+        "sec": 43.6,
+        "frame": 1090
+      }
+    },
+    {
+      "id": "S40",
+      "pack": "P06",
+      "n": 3,
+      "start": 44.12,
+      "local": 2.16,
+      "frame": 1103,
+      "ref": "白巨字下方露出石床",
+      "action": "CLARITY, 占宽 65%，底部 26% 开石面窗，左上 to 保持小号。",
+      "camera": "石面逆向慢移，字板不动",
+      "layers": "黑底 › 石窗 › 白字",
+      "fx": "底沿揭示 4 帧",
+      "out": "44.92 横扫重复排版",
+      "typography": "to / CLARITY,",
+      "en": "[Shot 3] At 00:02.160, a white exposure edge rises sharply, exposing a shallow strip of dark stones below a clear open center. The stones drift slowly sideways. Hold the top left margin for a small connecting word. A short ring trails the opening.",
+      "end": 44.92,
+      "out_frame": 1123,
+      "frames": 20,
+      "timecode": "00:44.120–00:44.920",
+      "lyric_ids": [
+        "L07"
+      ],
+      "type_ids": [
+        "T27",
+        "T28"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Swap to a flat repeat.",
+      "reference_frame": {
+        "sec": 44.52,
+        "frame": 1113
+      }
+    },
+    {
+      "id": "S41",
+      "pack": "P06",
+      "n": 4,
+      "start": 44.92,
+      "local": 2.96,
+      "frame": 1123,
+      "ref": "上下错列的小写句式",
+      "action": "there is 同句排两行三列，红字静止，仅入画时整体切版，不对字母做位移。",
+      "camera": "正视定机",
+      "layers": "黑底 › 副句矩阵",
+      "fx": "硬切静版",
+      "out": "45.68 左侧小窗替换",
+      "typography": "there is",
+      "en": "[Shot 4] At 00:02.960, snap to a dry ink-black board with two broad horizontal levels. Keep all motion out of the surface after the cut. The repeated words are a fixed print layer. A soft paper strike marks the change of layout.",
+      "end": 45.68,
+      "out_frame": 1142,
+      "frames": 19,
+      "timecode": "00:44.920–00:45.680",
+      "lyric_ids": [
+        "L08"
+      ],
+      "type_ids": [
+        "T29"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Cut a portrait window into the left.",
+      "reference_frame": {
+        "sec": 45.4,
+        "frame": 1135
+      }
+    },
+    {
+      "id": "S42",
+      "pack": "P06",
+      "n": 5,
+      "start": 45.68,
+      "local": 3.72,
+      "frame": 1142,
+      "ref": "左竖图右横字，尾词换层",
+      "action": "左图宽 27%。POWER 向左入位，46.20 WARMTH 在下一阶替换，in the 静排。",
+      "camera": "左图后移，主词各只入场一次",
+      "layers": "左竖窗 › 连接词 › 重词",
+      "fx": "遮罩交接",
+      "out": "46.72 切散字",
+      "typography": "POWER / in the / WARMTH",
+      "en": "[Shot 5] At 00:03.720, reveal a vertical macro crop of a dark silver edge at screen left. Move it slowly outwards while the right two thirds stay open in two offset rows. A warm reflection replaces a cold one on the next accent. Two restrained knocks mark the successive changes.",
+      "end": 46.72,
+      "out_frame": 1168,
+      "frames": 26,
+      "timecode": "00:45.680–00:46.720",
+      "lyric_ids": [
+        "L08"
+      ],
+      "type_ids": [
+        "T30",
+        "T31",
+        "T32"
+      ],
+      "roles": [
+        "【动态主词】",
+        "【静态副词】"
+      ],
+      "exit_en": "Dismantle the page into separate descending elements.",
+      "reference_frame": {
+        "sec": 46.44,
+        "frame": 1161
+      }
+    },
+    {
+      "id": "S43",
+      "pack": "P06",
+      "n": 6,
+      "start": 46.72,
+      "local": 4.76,
+      "frame": 1168,
+      "ref": "红色散字掉落，重组成阶梯",
+      "action": "NOTE 的四个字母分组从上方落下，47.32 全部对齐，I 贴右边固定。",
+      "camera": "字板固定，字母 y 跨度 0.26H",
+      "layers": "底色 › 连接词 › 红主字 › 白边线",
+      "fx": "分组落位",
+      "out": "47.68 向心挤压",
+      "typography": "of every / NOTE / I",
+      "en": "[Shot 6] At 00:04.760, strip away the photograph. Four short red light traces fall from uneven heights towards one common line in an otherwise flat field. Cut the traces off at the baseline and allow a brief motionless beat. A descending clatter stops cleanly.",
+      "end": 47.68,
+      "out_frame": 1192,
+      "frames": 24,
+      "timecode": "00:46.720–00:47.680",
+      "lyric_ids": [
+        "L08"
+      ],
+      "type_ids": [
+        "T33",
+        "T34",
+        "T35"
+      ],
+      "roles": [
+        "【静态副词】",
+        "【动态主词】"
+      ],
+      "exit_en": "Compress towards the optical center.",
+      "reference_frame": {
+        "sec": 47.44,
+        "frame": 1186
+      }
+    },
+    {
+      "id": "S44",
+      "pack": "P06",
+      "n": 7,
+      "start": 47.68,
+      "local": 5.72,
+      "frame": 1192,
+      "ref": "凸面红单词",
+      "action": "BREATHE. 以圆柱投影微弯，正中放大 12%，侧边压缩，描边底纹不动。",
+      "camera": "定机，改变投影曲率",
+      "layers": "静态线框 › 红色实心字",
+      "fx": "一次凸面鼓起",
+      "out": "48.52 硬切黑",
+      "typography": "BREATHE.",
+      "en": "[Shot 7] At 00:05.720, let a dark curved drum turn face-on. Its central area swells gently with a single breath and the edges compress. Keep the bearing steady. A deep elastic sound expands once and falls away.",
+      "end": 48.52,
+      "out_frame": 1213,
+      "frames": 21,
+      "timecode": "00:47.680–00:48.520",
+      "lyric_ids": [
+        "L08"
+      ],
+      "type_ids": [
+        "T36"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Hard cut to a single vertical mark.",
+      "reference_frame": {
+        "sec": 48,
+        "frame": 1200
+      }
+    },
+    {
+      "id": "S45",
+      "pack": "P06",
+      "n": 8,
+      "start": 48.52,
+      "local": 6.56,
+      "frame": 1213,
+      "ref": "单根白色竖画孤立",
+      "action": "I 居中，占高 53%，先静止 10 帧。",
+      "camera": "完全锁定",
+      "layers": "墨黑底 › 白字",
+      "fx": "静帧反差",
+      "out": "48.96 画面填入字内",
+      "typography": "I",
+      "en": "[Shot 8] At 00:06.560, cut to absolute black with an empty vertical slot reserved for one white character. Hold still. One isolated click breaks the silence.",
+      "end": 48.96,
+      "out_frame": 1224,
+      "frames": 11,
+      "timecode": "00:48.520–00:48.960",
+      "lyric_ids": [
+        "L09"
+      ],
+      "type_ids": [
+        "T37"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Fill the mark with a gameplay matte.",
+      "reference_frame": {
+        "sec": 48.72,
+        "frame": 1218
+      }
+    },
+    {
+      "id": "S46",
+      "pack": "P06",
+      "n": 9,
+      "start": 48.96,
+      "local": 7,
+      "frame": 1224,
+      "ref": "实机片段透过字腔；亮闪",
+      "action": "I AM 作为 Alpha 窗，内嵌 AI 音对苍雷巨龙的横屏实战图，裁掉 HUD。49.56 起过曝。",
+      "camera": "实机图平移 0.04W，蒙版整体上移",
+      "layers": "黑底 › 实机图 × 字形遮罩 › 曝光层",
+      "fx": "负形开窗，末 4 帧闪白",
+      "out": "49.72 红雾接管",
+      "typography": "I AM",
+      "en": "[Shot 9] At 00:07.000, a wider opening replaces the slot. Keep the center empty for an external gameplay matte, edged by a faint red reflection. Push upward a fraction, then flood the frame with a warm white flare. A metallic sweep bridges into the next shot. At local 00:07.760, hold the last image without further action until 00:08.000. This still tail is an editing handle.",
+      "end": 49.72,
+      "out_frame": 1243,
+      "frames": 19,
+      "timecode": "00:48.960–00:49.720",
+      "lyric_ids": [
+        "L09"
+      ],
+      "type_ids": [
+        "T38"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Expose white and return in red haze.",
+      "reference_frame": {
+        "sec": 49.24,
+        "frame": 1231
+      }
+    },
+    {
+      "id": "S47",
+      "pack": "P07",
+      "n": 1,
+      "start": 49.72,
+      "local": 0,
+      "frame": 1243,
+      "ref": "红雾之上斜向进阵，近排入焦",
+      "action": "九种技能十块金属六边牌。盾牌从右上滑到近中，火苗与雪晶露出；余句缩为左下小字。",
+      "camera": "85mm 感，斜俯 36°，先左下滑入，机头往右上走",
+      "layers": "暗红烟 › 十牌阵 › 银边反光 › 静字",
+      "fx": "浅景深跟焦",
+      "out": "51.04 连续移焦",
+      "typography": "the rhythm and the dream.",
+      "en": "[Shot 1] Start in smoky burgundy below the near edge of a tilted metal display. A foreshortened hexagon enters from upper right carrying the riveted shield of <Subject 1>. Track diagonally above it towards the back right. The shield slides down and left into focus, followed by the fire of <Subject 2> and a soft glimpse of <Subject 3>. Give the silver relief a narrow highlight and the plate sides a dull red enamel edge. A blade-like sound travels across the field.",
+      "end": 51.04,
+      "out_frame": 1276,
+      "frames": 33,
+      "timecode": "00:49.720–00:51.040",
+      "lyric_ids": [
+        "L09"
+      ],
+      "type_ids": [
+        "T39"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Continue the move and shift focal planes.",
+      "reference_frame": {
+        "sec": 50.68,
+        "frame": 1267
+      }
+    },
+    {
+      "id": "S48",
+      "pack": "P07",
+      "n": 2,
+      "start": 51.04,
+      "local": 1.32,
+      "frame": 1276,
+      "ref": "近牌失焦，中后列先后清晰",
+      "action": "实焦移到中排雷杖，再到后排雪晶。52.76 起霜面发亮，53.60 临界。",
+      "camera": "沿阵列斜移 0.12W，焦距不变，焦面越过一排",
+      "layers": "前排虚牌 › 中排雷杖 › 后排雪晶 › 雾",
+      "fx": "两段移焦，轮廓发亮",
+      "out": "53.64 镜心爆开",
+      "typography": "the rhythm and the dream.",
+      "en": "[Shot 2] At 00:01.320, continue the same move without a cut. The nearest shield softens. Rack focus first to the head of the staff <Subject 4> and then farther to the snow crystal <Subject 3>. A white glint travels around its upper bevel and pools at the center. Slight parallax exposes a larger plate on the far right. Keep the shallow angle unchanged. A crystalline ticking grows brighter.",
+      "end": 53.64,
+      "out_frame": 1341,
+      "frames": 65,
+      "timecode": "00:51.040–00:53.640",
+      "lyric_ids": [
+        "L09"
+      ],
+      "type_ids": [
+        "T39"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Burst from the center of the snow crystal.",
+      "reference_frame": {
+        "sec": 53.44,
+        "frame": 1336
+      }
+    },
+    {
+      "id": "S49",
+      "pack": "P07",
+      "n": 3,
+      "start": 53.64,
+      "local": 3.92,
+      "frame": 1341,
+      "ref": "黑白径向爆字，闪回近牌",
+      "action": "HEAR 先以逆透视铺满，53.72 高光叠加，53.80–53.88 回牌，53.88 左边再现。",
+      "camera": "急推雪晶至占高 72%",
+      "layers": "雪晶近牌 › 径向黑白片 › 白词",
+      "fx": "4 帧冲击后回切",
+      "out": "54.00 红词接力",
+      "typography": "HEAR",
+      "en": "[Shot 3] At 00:03.920, punch directly into the shining crystal <Subject 3>. Stretch its edges radially into a high-contrast black and white burst, then return to the close plate for a two-frame glimpse. Keep the left margin available. A blunt hit cracks into a short bright echo.",
+      "end": 54,
+      "out_frame": 1350,
+      "frames": 9,
+      "timecode": "00:53.640–00:54.000",
+      "lyric_ids": [
+        "L10"
+      ],
+      "type_ids": [
+        "T40",
+        "T41"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Swap the left word for the right in a single cut.",
+      "reference_frame": {
+        "sec": 53.88,
+        "frame": 1347
+      }
+    },
+    {
+      "id": "S50",
+      "pack": "P07",
+      "n": 4,
+      "start": 54,
+      "local": 4.28,
+      "frame": 1350,
+      "ref": "红字右置，网点转竖条",
+      "action": "ME! 贴右，54.08 垂直拉丝，54.16 单帧卷向中心。",
+      "camera": "正面锁机，末帧透视收束",
+      "layers": "阵列 › 网点 › 红字 › 竖向遮罩",
+      "fx": "网点、拉丝、1 帧径向捏合",
+      "out": "54.20 远景定阵",
+      "typography": "ME!",
+      "en": "[Shot 4] At 00:04.280, switch to a halftone crop of the plate. The right side becomes a clear dark panel. Vertical streaks pull down and the whole image pinches into a tiny central point. One sharp mechanical snap lands.",
+      "end": 54.2,
+      "out_frame": 1355,
+      "frames": 5,
+      "timecode": "00:54.000–00:54.200",
+      "lyric_ids": [
+        "L10"
+      ],
+      "type_ids": [
+        "T42"
+      ],
+      "roles": [
+        "【动态主词】"
+      ],
+      "exit_en": "Pinch the center for one frame.",
+      "reference_frame": {
+        "sec": 54.04,
+        "frame": 1351
+      }
+    },
+    {
+      "id": "S51",
+      "pack": "P07",
+      "n": 5,
+      "start": 54.2,
+      "local": 4.48,
+      "frame": 1355,
+      "ref": "十枚牌正视全景；底部暖闪",
+      "action": "左区五小牌、中区四大牌、右区单枚特大四色雷。54.88 暖光抬升，55.12 全白。",
+      "camera": "正交视图，急退后锁稳",
+      "layers": "红雾 › 十格技能 › 暖闪",
+      "fx": "尺寸分级、全白切页",
+      "out": "55.16 黑金棚拍",
+      "typography": "",
+      "en": "[Shot 5] At 00:04.480, open immediately on a level frontal view of the complete display. Five small hexagons form a compact staggered cluster on the left, carrying <Subject 5>, <Subject 6>, <Subject 4>, <Subject 7> and <Subject 8>. Four larger tiles occupy a square in the middle with <Subject 2>, <Subject 3>, <Subject 1> and another <Subject 4>. The single oversized hexagon to the right carries <Subject 9>, with all four crooked rays distinct. The pullback brakes hard. Warm light rises from below until the entire frame goes white. End with a thin ringing decay. At local 00:05.440, hold the last image without further action until 00:06.000. This still tail is an editing handle.",
+      "end": 55.16,
+      "out_frame": 1379,
+      "frames": 24,
+      "timecode": "00:54.200–00:55.160",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Flash to full white and open to full bleed.",
+      "reference_frame": {
+        "sec": 54.56,
+        "frame": 1364
+      }
+    },
+    {
+      "id": "S52",
+      "pack": "P08",
+      "n": 1,
+      "start": 55.16,
+      "local": 0,
+      "frame": 1379,
+      "ref": "亮闪消退后是黑金摄影棚，左侧竖字",
+      "action": "AI 音右置 x=0.65，完整星环和指尖。左侧 ORBIT 纵排，ZEYIN / 01 固定。右后背板低亮反光。",
+      "camera": "正面长焦，人物 100→104%，棚景 100→101%，前景灯架左移 3%",
+      "layers": "棚景 › 竖标题 › boss_ai › 灯架 › 页注",
+      "fx": "光圈收束；缓入慢推",
+      "out": "58.48 白斜纹换版",
+      "typography": "ORBIT / ZEYIN 01 / Through the doubts, through the sky that's fading,",
+      "en": "[Shot 1] Let the white field resolve into a dark studio with a pale rectangular softbox, dull brass trim and two black flags. Compose for a full-height magazine page. Place <Subject 1> slightly right of center. Her short violet bob, tilted orbit, metal star pins and cold blue fingertips must stay intact. Her pointing hand reaches into the middle without touching the empty left title column. The pose remains printed and still. Dolly forward very slowly. The front flag slips left a little faster than the rear panel grows. A shutter ticks once and a restrained softbox hum takes over. Keep the screen clear of studio lettering.",
+      "end": 58.48,
+      "out_frame": 1462,
+      "frames": 83,
+      "timecode": "00:55.160–00:58.480",
+      "lyric_ids": [
+        "L11"
+      ],
+      "type_ids": [
+        "T43"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Wipe through white diagonal rules.",
+      "reference_frame": {
+        "sec": 57.48,
+        "frame": 1437
+      }
+    },
+    {
+      "id": "S53",
+      "pack": "P08",
+      "n": 2,
+      "start": 58.48,
+      "local": 3.32,
+      "frame": 1462,
+      "ref": "斜纹曝光，黑金骤换粉蓝白",
+      "action": "女王音持鞭站右，保留眼镜、粉发髻、白毛领和完整鞭梢。左 34% 标题 ROSE LASH，页注在下。",
+      "camera": "镜头由轻虚到清，人物 100→105%，花瓣向下 0.03H",
+      "layers": "纸纹 › 窗框与花片 › boss_queen › 前花瓣 › 字 › 静态英文页注",
+      "fx": "斜线白擦；缓推",
+      "out": "63.12 水平短滑，63.20 白盖",
+      "typography": "ROSE LASH / ZEYIN 02 / a bright world lies in wait for me. / Every smile, every song awaking,",
+      "en": "[Shot 2] At 00:03.320, wipe diagonally through fine white stripes. Overexpose the old studio, then recover a pale blue paper edge, a rose-colored window and loose petals. <Subject 2> now stands on the right. Retain her pink pinned hair, blue spectacles, white fur trim and the full arc of the tasselled whip. Let the whip lead the eye towards the blank left third. It remains rigid relative to her hand. The window almost holds still while foreground petals travel down and slightly left. Push closer by only a few percent. A small paper flick gives way to light airy room tone. Hold the last clear composition before a short sideways drift.",
+      "end": 63.2,
+      "out_frame": 1580,
+      "frames": 118,
+      "timecode": "00:58.480–01:03.200",
+      "lyric_ids": [
+        "L12",
+        "L13"
+      ],
+      "type_ids": [
+        "T44",
+        "T45"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Slide sideways into a white wash.",
+      "reference_frame": {
+        "sec": 60.12,
+        "frame": 1503
+      }
+    },
+    {
+      "id": "S54",
+      "pack": "P08",
+      "n": 3,
+      "start": 63.2,
+      "local": 8.04,
+      "frame": 1580,
+      "ref": "印刷白场带出第三版薄荷花园",
+      "action": "旗袍音右侧，鹿簪、红金锦鲤、蓝色折扇全露。左侧 BLOOM，保持歌词题注位置。",
+      "camera": "同轴连续慢推起段，右侧组 100→102%",
+      "layers": "水彩纸 › 花叶 › boss_qipao › 折扇形窗 › 标题 › 静态英文页注",
+      "fx": "白场显影",
+      "out": "65.72 同版换装",
+      "typography": "BLOOM / ZEYIN 03 / Every smile, every song awaking, / this is our Melody of peace.",
+      "en": "[Shot 3] At 00:08.040, white washes over the paper. A mint garden and ivory flowers emerge inside a torn-edged vignette on the right. Set <Subject 3> against the leaves. Preserve the red and gold dress, floral antler pin and open blue fan. Her fan points to the white title area. Begin a slow, continuous push from a level camera. Keep the lower left clean and the horizon still. A small rustle of leaves drifts past.",
+      "end": 65.72,
+      "out_frame": 1643,
+      "frames": 63,
+      "timecode": "01:03.200–01:05.720",
+      "lyric_ids": [
+        "L13",
+        "L14"
+      ],
+      "type_ids": [
+        "T45",
+        "T46"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Continue the same push behind a foreground petal.",
+      "reference_frame": {
+        "sec": 64.56,
+        "frame": 1614
+      }
+    },
+    {
+      "id": "S55",
+      "pack": "P08",
+      "n": 4,
+      "start": 65.72,
+      "local": 10.56,
+      "frame": 1643,
+      "ref": "原片第三版持续慢推，此处增加同版换装",
+      "action": "沿扇骨方向扫过一道白花瓣，5 帧遮住换层。天使音白翼完整出现，左侧改 HALO；背景与页注不断。",
+      "camera": "延续上镜 102→105%，不重置焦距",
+      "layers": "同一花园 › boss_qipao / boss_angel 互斥 › 前景花瓣 › 标题 › 静态英文页注",
+      "fx": "层替换，非人物变形",
+      "out": "68.24 红色弧刷覆盖",
+      "typography": "HALO / ZEYIN 04 / this is our Melody of peace.",
+      "en": "[Shot 4] At 00:10.560, continue the same garden shot and the same slow dolly. An ivory petal follows the fan ribs across the figure. At complete occlusion exchange the printed portrait for <Subject 4>. Reveal her pink hair, lily, halo, open hand, two white wings and gold-edged dress with a clean silhouette. Preserve the unbroken background and identical scale. The left column remains vacant. A light feather sound leads into a red sweep crossing the page at the end. At local 00:13.080, hold the last image without further action until 00:14.000. This still tail is an editing handle.",
+      "end": 68.24,
+      "out_frame": 1706,
+      "frames": 63,
+      "timecode": "01:05.720–01:08.240",
+      "lyric_ids": [
+        "L14"
+      ],
+      "type_ids": [
+        "T46"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Sweep red through the paper and restore the wide matte.",
+      "reference_frame": {
+        "sec": 66.96,
+        "frame": 1674
+      }
+    },
+    {
+      "id": "S56",
+      "pack": "P09",
+      "n": 1,
+      "start": 68.24,
+      "local": 0,
+      "frame": 1706,
+      "ref": "花园被斜向猩红笔触覆盖，宽银幕回归",
+      "action": "白羽边线被卷入红带，中心偏上固定一点，黑遮幅在 5 帧内回到上下 12%。",
+      "camera": "相机静止，物体围绕 (0.49,0.42) 旋，白耀斜穿",
+      "layers": "深红底 › 鞭梢色带 › 银丝 › 星芒 › 黑边 › 静态英文页注",
+      "fx": "墨刷遮挡，亮度回落",
+      "out": "70.00 同镜改变色温",
+      "typography": "I'll end the quiet lonely night,",
+      "en": "[Shot 1] A vermilion brush stroke sweeps over the last trace of a white page. Thick strands of red enamel rush diagonally from the lower left towards the upper right. Pin a single cold white spark just above the center of the composition. It has a long thin diffraction line pointing down and right. Hold the camera level and stationary. Let layers of ribbon arc around the spark at different distances, the closest strokes occupying half the frame for an instant. Deep crimson gaps show behind the fast strands. A long rising rush is audible, with a fine metallic whistle above it.",
+      "end": 70,
+      "out_frame": 1750,
+      "frames": 44,
+      "timecode": "01:08.240–01:10.000",
+      "lyric_ids": [
+        "L15"
+      ],
+      "type_ids": [
+        "T47"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Continue the take and warm one filament.",
+      "reference_frame": {
+        "sec": 69.56,
+        "frame": 1739
+      }
+    },
+    {
+      "id": "S57",
+      "pack": "P09",
+      "n": 2,
+      "start": 70,
+      "local": 1.76,
+      "frame": 1750,
+      "ref": "红色旋涡内弧收紧，白点不移",
+      "action": "最暗旋臂从中心下方掠过，一根银丝转成极细暖金，仍以红黑为主。",
+      "camera": "同镜不切，收紧物体半径约 12%，不做镜身旋转",
+      "layers": "旋臂 › 金丝 › 白星 › 静态英文页注",
+      "fx": "色温偏移，无文字特效",
+      "out": "71.84 旋臂前掠",
+      "typography": "I'll paint the dawn with golden light.",
+      "en": "[Shot 2] At 00:01.760, stay inside the same moving structure. One dark band crosses below the light and curls back around the axis. Tighten the inner arc by a small amount. A silver filament picks up a trace of dawn gold while the rest stays red. The outer streaks continue their earlier direction at the same speed. Keep the white point sharp and the nearer ribbon edges soft. A low mechanical tone starts underneath the wind.",
+      "end": 71.84,
+      "out_frame": 1796,
+      "frames": 46,
+      "timecode": "01:10.000–01:11.840",
+      "lyric_ids": [
+        "L16"
+      ],
+      "type_ids": [
+        "T48"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Continue the take with a thicker foreground pass.",
+      "reference_frame": {
+        "sec": 70.48,
+        "frame": 1762
+      }
+    },
+    {
+      "id": "S58",
+      "pack": "P09",
+      "n": 3,
+      "start": 71.84,
+      "local": 3.6,
+      "frame": 1796,
+      "ref": "画面连续，明暗红丝反复包围星点",
+      "action": "最前层厚带三次交错，保留斜线光斑。74.20 末弧卷到全屏，压向岩石。",
+      "camera": "镜位不移，近带快速远带慢，最后 3 帧提速",
+      "layers": "暗旋涡 › 近景红膜 › 细耀斑 › 静态英文页注",
+      "fx": "纵深遮挡",
+      "out": "74.32 硬切琥珀黑",
+      "typography": "You are my sweetest victory!",
+      "en": "[Shot 3] At 00:03.600, maintain the long take as three broad strokes sweep successively across the near plane. Their edges fold around an empty central opening. Never let the spark drift with them. Build contrast by showing a deeper black between the second and third passes. A thin shaft of white follows the red streak, then the nearest ribbon takes over the full screen. The mechanical tone swells and cuts off abruptly.",
+      "end": 74.32,
+      "out_frame": 1858,
+      "frames": 62,
+      "timecode": "01:11.840–01:14.320",
+      "lyric_ids": [
+        "L17"
+      ],
+      "type_ids": [
+        "T49"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Hard cut to a black and amber mineral face.",
+      "reference_frame": {
+        "sec": 73.2,
+        "frame": 1830
+      }
+    },
+    {
+      "id": "S59",
+      "pack": "P09",
+      "n": 4,
+      "start": 74.32,
+      "local": 6.08,
+      "frame": 1858,
+      "ref": "熔融石块从亮面翻到暗面，四周飞屑",
+      "action": "熔岩魔龙角鳞构成一块黑色矿核，亮面由左上翻向右下。75.60 裂纹加亮，中心蓄压。",
+      "camera": "切 80mm 近景，贴近上摇 6°，跟随实体翻滚",
+      "layers": "黑雾 › 鳞核 › 裂隙橙光 › 火屑 › 静态英文页注",
+      "fx": "色彩硬切，惯性滚动",
+      "out": "76.20 炸开",
+      "typography": "You are my sweetest victory! / Melody!",
+      "en": "[Shot 4] At 00:06.080, cut close to one massive irregular rock suspended in darkness. Borrow the ridged surface of <Subject 1>. A broad silvery face rolls across the upper left, exposing tiny molten orange fissures beneath the black scales. Tilt up slowly to follow its heavy movement, letting the nearest facets briefly drop out of focus. Fine chips travel independently past the lens with convincing inertia. An orange line grows across the underside. The rock gathers pressure and begins to split to the sound of a deep stressed creak. Hold the dense center intact until the explosive cut. At local 00:07.960, hold the last image without further action until 00:08.000. This still tail is an editing handle.",
+      "end": 76.2,
+      "out_frame": 1905,
+      "frames": 47,
+      "timecode": "01:14.320–01:16.200",
+      "lyric_ids": [
+        "L17",
+        "L18"
+      ],
+      "type_ids": [
+        "T49",
+        "T50"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Fracture from the core.",
+      "reference_frame": {
+        "sec": 75.36,
+        "frame": 1884
+      }
+    },
+    {
+      "id": "S60",
+      "pack": "P10",
+      "n": 1,
+      "start": 76.2,
+      "local": 0,
+      "frame": 1905,
+      "ref": "岩核突然爆开，碎屑放射远离",
+      "action": "岩块沿裂缝解体，近景大碎块飞出，中心细屑转为银白。",
+      "camera": "轴向猛退，景深拉开，中心不漂",
+      "layers": "暗空 › 远颗粒 › 近景碎层 › 静态英文页注",
+      "fx": "放射爆裂",
+      "out": "77.36 中心残片接光阑",
+      "typography": "Melody!",
+      "en": "[Shot 1] Burst the dark core into incandescent flakes. Pull the camera straight backwards fast, keeping the fracture at dead center. Large fragments leave the borders with angular momentum while hundreds of smaller ones remain suspended at depth. A short low explosion breaks into bright sharp debris.",
+      "end": 77.36,
+      "out_frame": 1934,
+      "frames": 29,
+      "timecode": "01:16.200–01:17.360",
+      "lyric_ids": [
+        "L18"
+      ],
+      "type_ids": [
+        "T50"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Match the remaining flecks to a central iris.",
+      "reference_frame": {
+        "sec": 76.56,
+        "frame": 1914
+      }
+    },
+    {
+      "id": "S61",
+      "pack": "P10",
+      "n": 2,
+      "start": 77.36,
+      "local": 1.16,
+      "frame": 1934,
+      "ref": "极小的旋叶从碎屑间出现并放大",
+      "action": "12 片银色弯刃合成漩涡，外圈由黑转酒红，中心孔径始终存在。",
+      "camera": "定点转片，镜头从急退转为前推",
+      "layers": "红黑底 › 飞屑 › 12 叶光阑 › 静态英文页注",
+      "fx": "颗粒接形，轴向匹配",
+      "out": "78.36 内圈裂开",
+      "typography": "Melody!",
+      "en": "[Shot 2] At 00:01.160, a tiny silver pinwheel emerges between the receding chips. Twelve curved blades become visible against dark red. Reverse the camera into a forward push. Let the blades rotate together around an open bore while individual chips drift away. A ratchet rises in pitch.",
+      "end": 78.36,
+      "out_frame": 1959,
+      "frames": 25,
+      "timecode": "01:17.360–01:18.360",
+      "lyric_ids": [
+        "L18"
+      ],
+      "type_ids": [
+        "T50"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Crack open the inner ring.",
+      "reference_frame": {
+        "sec": 77.92,
+        "frame": 1948
+      }
+    },
+    {
+      "id": "S62",
+      "pack": "P10",
+      "n": 3,
+      "start": 78.36,
+      "local": 2.16,
+      "frame": 1959,
+      "ref": "金属环裂开，洞底见极小白记号",
+      "action": "把银片变成空心铃圈，78.60–79.20 中心叠白四芒星铃，从高 4% 增至 15%。",
+      "camera": "连续前穿，外环边界飞出画幅",
+      "layers": "红壁 › 裂刃 › 07_Bell › 静态英文页注",
+      "fx": "镜心匹配",
+      "out": "79.20 白记号被刃遮走",
+      "typography": "Melody!",
+      "en": "[Shot 3] At 00:02.160, split the bright iris along its seams and expose a small crimson cavity. Move rapidly into it. Let the broken edges slide past the lens. Protect the center of the cavity as a clear recess for a separate silver token. A short bell tone follows the metallic release.",
+      "end": 79.2,
+      "out_frame": 1980,
+      "frames": 21,
+      "timecode": "01:18.360–01:19.200",
+      "lyric_ids": [
+        "L18"
+      ],
+      "type_ids": [
+        "T50"
+      ],
+      "roles": [
+        "【静态副词】"
+      ],
+      "exit_en": "Sweep the silver token out of sight.",
+      "reference_frame": {
+        "sec": 78.84,
+        "frame": 1971
+      }
+    },
+    {
+      "id": "S63",
+      "pack": "P10",
+      "n": 4,
+      "start": 79.2,
+      "local": 3,
+      "frame": 1980,
+      "ref": "红色多层刀片隧道，透视快速放大",
+      "action": "外层红色扇骨顺转、内层黑色鞭刃逆转。80.56 靠近黑色孔口。",
+      "camera": "18mm 广角快速前飞，滚转不超过 12°",
+      "layers": "深红隧道 › 多重刃片 › 近景黑叶",
+      "fx": "旋向交替，向心封闭",
+      "out": "81.08 白核一闪",
+      "typography": "",
+      "en": "[Shot 4] At 00:03.000, the token recess vanishes behind one blade. Enter a deep corridor of red folded fins, the outer fan rotating clockwise against a darker inner bank turning in reverse. Fly straight through with a slight roll under twelve degrees. Rigid facets catch brief white edges. Close the central opening to near black as the rush reaches its peak.",
+      "end": 81.08,
+      "out_frame": 2027,
+      "frames": 47,
+      "timecode": "01:19.200–01:21.080",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Close almost to black and flash once.",
+      "reference_frame": {
+        "sec": 79.84,
+        "frame": 1996
+      }
+    },
+    {
+      "id": "S64",
+      "pack": "P10",
+      "n": 5,
+      "start": 81.08,
+      "local": 4.88,
+      "frame": 2027,
+      "ref": "白圆、红反相、竖条连续三帧",
+      "action": "81.08 闪白盘，81.12 红色徽章剪影，81.16 竖丝打开。",
+      "camera": "一帧一态，固定中心",
+      "layers": "黑洞 › 白圆 › 徽章遮罩 › 红色竖条",
+      "fx": "逐帧切换",
+      "out": "81.20 稳定亮相",
+      "typography": "",
+      "en": "[Shot 5] At 00:04.880, a white disc flashes, deep scarlet replaces it, and vertical streaks open like a shutter in three very fast steps. A hard final impact cuts the rushing sound. Leave the opening unmarked.",
+      "end": 81.2,
+      "out_frame": 2030,
+      "frames": 3,
+      "timecode": "01:21.080–01:21.200",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Lock the final card to the first clean frame.",
+      "reference_frame": {
+        "sec": 81.12,
+        "frame": 2028
+      }
+    },
+    {
+      "id": "S65",
+      "pack": "P10",
+      "n": 6,
+      "start": 81.2,
+      "local": 5,
+      "frame": 2030,
+      "ref": "暗红薄雾上白标长留",
+      "action": "原 SVG 正脸无猫耳，几何中心 (0.50,0.50)，画布高 46%H。81.36 完全稳定，82–84 秒不动。",
+      "camera": "镜头锁定，雾仅横移 0.015W",
+      "layers": "暗红场 › 远处交叉黑梁 › 后雾 › 星轨 SVG",
+      "fx": "标志刚性叠加，背景低速",
+      "out": "84.44 整组淡黑",
+      "typography": "",
+      "en": "[Shot 6] At 00:05.000, resolve into a frontal full-bleed scene. Dark steel braces recede diagonally into muted red mist at the margins. A clean circular area remains empty in the center, deep enough in value to hold a pure white insignia during finishing. Lock the camera absolutely. Only the far haze drifts a fraction to the right, never crossing in front of the reserved mark. Allow the impact to decay to silence.",
+      "end": 84.44,
+      "out_frame": 2111,
+      "frames": 81,
+      "timecode": "01:21.200–01:24.440",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Fade both layers together.",
+      "reference_frame": {
+        "sec": 82.6,
+        "frame": 2065
+      }
+    },
+    {
+      "id": "S66",
+      "pack": "P10",
+      "n": 7,
+      "start": 84.44,
+      "local": 8.24,
+      "frame": 2111,
+      "ref": "全片渐暗",
+      "action": "徽章和底景一起变暗，86.04 达到黑电平。",
+      "camera": "定机",
+      "layers": "定版合组 › 黑场",
+      "fx": "40 帧线性淡出",
+      "out": "留黑",
+      "typography": "",
+      "en": "[Shot 7] At 00:08.240, fade the whole background to black at a constant rate. Preserve registration and let the last traces of crimson disappear together. Silence continues.",
+      "end": 86.04,
+      "out_frame": 2151,
+      "frames": 40,
+      "timecode": "01:24.440–01:26.040",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "Hold black.",
+      "reference_frame": {
+        "sec": 85.2,
+        "frame": 2130
+      }
+    },
+    {
+      "id": "S67",
+      "pack": "P10",
+      "n": 8,
+      "start": 86.04,
+      "local": 9.84,
+      "frame": 2151,
+      "ref": "尾黑",
+      "action": "保留最后 6 帧全黑，视频 86.28 止。",
+      "camera": "定机",
+      "layers": "纯黑",
+      "fx": "保持",
+      "out": "片尾",
+      "typography": "",
+      "en": "[Shot 8] At 00:09.840, hold pure black through the end, with no return of light or sound. At local 00:10.080, hold the last image without further action until 00:11.000. This still tail is an editing handle.",
+      "end": 86.28,
+      "out_frame": 2157,
+      "frames": 6,
+      "timecode": "01:26.040–01:26.280",
+      "lyric_ids": [],
+      "type_ids": [],
+      "roles": [],
+      "exit_en": "End on black.",
+      "reference_frame": {
+        "sec": 86.16,
+        "frame": 2154
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "P01",
+      "title": "序章 · 鳞床",
+      "start": 0,
+      "end": 10.56,
+      "duration": 11,
+      "cut_frames": 264,
+      "pad_frames": 11,
+      "pics": [
+        "../../03-game/play/assets/dragons.png"
+      ],
+      "master_shots": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the obsidian scale and orange fissure pattern on the lower-right lava dragon in <Picture 1>. Use only this material in close-up.\n<Video 1> is the silent reference clip for this 11-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Open with two restrained black identity beats and drift over dark mineral scales. The red seams connect the static introduction to the action. Follow <Video 1> for timing and framing and use <Subject 1> for the specified visual elements. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 3]): attribute_transfer - the lava dragon's black ridges and molten seams become a physical surface.\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nFilm the environment as a tactile miniature with a black enamel finish, a single pale backlight and low-contrast crimson seams. The identity cards and all written elements belong to an independent finishing pass, so deliver clean fields without any source logos or baked-in matte bars.\n[Shot 1] Open on pure black. A locked perpendicular camera looks into an unbroken black field. Preserve the timing of the first very small central credit in <Video 1> by reserving a clean horizontal pocket at mid-height. Leave the entire pocket empty for the compositor. Let absolute silence and the lack of movement establish scale. Maintain the black level all the way to the first change of card.\n[Shot 2] At 00:03.000, keep the same black field for a second static identity beat. Reserve a narrower vertical slot on precisely the previous center. Hold the surface evenly black while the separate white token will be present. Avoid lens reflections, decorative specks, writing and any source symbols. End on two black frames. A distant low vibration starts only after that pause.\n[Shot 3] At 00:05.080, fade up on a packed field of overlapping black plates beneath a pale strip of distant light. Borrow the ridges of <Subject 1> for the broken terrain. Only a few incised seams show a deep crimson interior. Look down slightly along the plane and glide forward at walking speed. The horizon hardly moves. A forked spike rises from low center and slides beneath the viewer as a second enormous wedge enters from the upper right. Gentle granular ticks travel across the stereo field. Keep a small calm area in the middle.\n[Shot 4] At 00:08.480, continue over exactly the same terrain with a sudden change of editorial emphasis at center. A short ridge crosses the lower border while the distant haze stays pinned at the top. Wind scrapes over the facets. A fine orange reflection moves from a left shard onto the right blade, then disappears. Keep the white top light soft and let the nearest blacks become denser. Preserve the axis and speed as the field approaches the repeated pattern cue. Let the last few grains move past the frame before the cut. At local 00:10.560, hold the last image without further action until 00:11.000. This still tail is an editing handle.\n\noverall_soundscape: Black silence yields to a restrained low vibration, loose grit and wind. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P02",
+      "title": "发令 · 晶峡",
+      "start": 10.56,
+      "end": 18.44,
+      "duration": 8,
+      "cut_frames": 197,
+      "pad_frames": 3,
+      "pics": [
+        "./技能图标/season.png"
+      ],
+      "master_shots": [
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the four bent bolts around the radiant central spark in <Picture 1>.\n<Video 1> is the silent reference clip for this 8-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Turn a repeated grid into a high-speed flight through four-pronged crystal structures and a pair of graphic hits. Follow <Video 1> for timing and framing and use <Subject 1> for the specified visual elements. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 4]): attribute_transfer - the four-way bolt geometry is enlarged into the corridor walls.\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nUse bold screen-print values, ink blacks, cold nickel and scarlet, alternating flat poster space with physical depth. Reserve the graphic areas as clear unlettered panels.\n[Shot 1] Rows of light travel in opposite directions across a black mineral bed. Preserve the quick increase in screen density from <Video 1>. Leave a flat unmarked surface for the aligned alternating symbols. A dry series of clicks accelerates.\n[Shot 2] At 00:00.400, cut to a nearly monochrome field, its brightest ridge in the upper left. Drop the entire right half to near black for the large edition numeral. Keep the lower left still. A single deep knock takes over.\n[Shot 3] At 00:00.720, a solid vermilion plane moves rapidly up from the lower border, reaches the top, then cuts to charcoal. Keep the central wordmark space blank. Vertical red streaks rise behind that space and distort into a fine comb. Hear a very short rising suction.\n[Shot 4] At 00:01.320, rush forward between converging blades. Transfer the bent arms of <Subject 1> into rigid black glass buttresses, one reaching into each quadrant. Red underlighting breaks through the cracks. Aim for the white distance just above center. A near blade briefly hides that light. Drift a little right around it and level out. Metallic scrapes pass left and right while the corridor speeds up.\n[Shot 5] At 00:04.440, stretch the ridge vertically into white filaments. Collapse them into black, expose a red halftone silhouette for two frames and cut on the crackle.\n[Shot 6] At 00:04.680, dive into a bed of smaller blackened silver plates. Truck quickly to the right while moving forward just above their edges. Reflections race diagonally towards the lower left. Short collisions build into a harsh rolling rattle. Do not introduce a horizon or people.\n[Shot 7] At 00:06.240, a rectangular flare breaks into the right two thirds of the composition. Preserve lateral movement underneath. Drop exposure in two offset horizontal lanes for the separately set titles. A quick whip crack accompanies a single scarlet slash following the diagonal between the lanes.\n[Shot 8] At 00:06.960, white rectangles snap across the foreground, exposing a dark strip at screen left. The camera still skims the broken plates. A single large flat object with a clean silver edge moves into the lens from the right. Let its reflection fill the bottom diagonal and carry a low metallic ring across the cut. At local 00:07.880, hold the last image without further action until 00:08.000. This still tail is an editing handle.\n\noverall_soundscape: Fast ticks, suction, glass passes, metal collisions and a single whip crack. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P03",
+      "title": "技能 · 黑镍浮雕",
+      "start": 18.44,
+      "end": 26,
+      "duration": 8,
+      "cut_frames": 189,
+      "pad_frames": 11,
+      "pics": [
+        "./技能图标/armor.png",
+        "./技能图标/frost.png",
+        "./技能图标/season.png",
+        "./技能图标/burn.png",
+        "./技能图标/chorus.png"
+      ],
+      "master_shots": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the angular blue shield with inset panels and round rivets in <Picture 1>.\n<Subject 2> is the six-branched blue snow crystal with a central lozenge in <Picture 2>.\n<Subject 3> is the four bent bolts around the radiant central spark in <Picture 3>.\n<Subject 4> is the nested flame with a pointed tongue in <Picture 4>.\n<Subject 5> is the pair of notes and curved staff from <Picture 5>.\n<Video 1> is the silent reference clip for this 8-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Reveal engraved game skills as physical dark nickel tiles, then turn a close field into a radial diagram. Follow <Video 1> for timing and framing and use <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4>, <Subject 5> for the specified visual elements. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 2> (appears in [Shot 2], [Shot 3]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 3> (appears in [Shot 4], [Shot 5]): partially_preserved - the four arms and hollow spacing survive the move into embossed metal.\n<Subject 4> (appears in [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 5> (appears in [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nUse polished edges, dark recessed faces and controlled red bounce light. Preserve silhouette details wherever each symbol is readable, omit engraving text and keep the background free of platform insignia.\n[Shot 1] Skim a gunmetal surface at an almost grazing angle. The raised rim of <Subject 1> fills the lower diagonal. Three rivets glide towards the lower left as the camera trucks slightly up and right. The far edge falls out of focus. A hairline of silver light runs along the embossing with a quiet rasp.\n[Shot 2] At 00:00.680, stagger thin vertical slices of the plate. Reassemble them around the silver branches of <Subject 2>, almost edge on. Orbit right through a small arc, revealing the dark thickness of the tile and crimson enamel under its polished face. A brittle click resolves into a small chime.\n[Shot 3] At 00:01.440, cut wide enough to see all four rounded corners of the suspended tile. Hold the camera steady while <Subject 2> turns towards the viewer around its vertical axis. The six silver branches become readable one after another. Let the reflection subside and hear a detent lock.\n[Shot 4] At 00:02.360, a thin horizontal tear replaces the central relief with <Subject 3>. Pull back along its normal. Two adjacent plates enter from opposite sides and then further rows become visible above and below. Keep the four broken lightning arms legible and the outer tiles soft. The air rush rises in pitch.\n[Shot 5] At 00:03.360, cut down to table height. The flame of <Subject 4> dominates the nearest lower plate while <Subject 3> sits higher. The notes of <Subject 5> catch light on the left. Float backwards and rise gently. Pull focus from the flame to the next row. A loose chain of small metal taps slows down.\n[Shot 6] At 00:04.960, reverse abruptly into a radial field of fragments. Pull away from the open center fast, then decelerate almost to rest. Leave the inner diamond and twenty tile positions available for the graphic pass. At the exit, horizontal slivers momentarily replace the depth. A rattling release ends in a short hiss.\n[Shot 7] At 00:06.440, cut to desaturated gravel, split by matte black fields at lower left and upper right. Hold the framing immobile. Allow only a tiny change in focus across the middle row of stones. The sound drops to a low filtered vibration before the first vocal space. At local 00:07.560, hold the last image without further action until 00:08.000. This still tail is an editing handle.\n\noverall_soundscape: Brushed steel friction, short clicks, a chime and restrained receding air. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P04",
+      "title": "主歌 · 追光",
+      "start": 26,
+      "end": 32.76,
+      "duration": 7,
+      "cut_frames": 169,
+      "pad_frames": 6,
+      "pics": [],
+      "master_shots": [
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27"
+      ],
+      "prompt": "subject_definitions:\n<Video 1> is the silent reference clip for this 7-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Build moving editorial apertures for the opening lyric phrase, with alternating dense and empty beats. Follow <Video 1> for timing and framing. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nThe design is severe and frontal with red reflections on cold black rock, clean ivory mattes and sharp rectangular edges. Deliver only the moving backgrounds and masks, keeping every intended line of type empty.\n[Shot 1] Cut to one black crystal cluster low in the center. A long silver facet points up between two shorter red ones. Let the cluster breathe alone for eleven frames. Push in by five percent while a thin red reflection moves from right to left across the upper third. Keep upper left and lower right open for the two contrasting text sizes. A single glass tick marks the reflection.\n[Shot 2] At 00:01.280, snap into a split poster. Two crops of the same serrated ridge sit in adjacent windows, broad grey left and narrow oxblood right. Lock the dividing rule upright. Slide the right photograph a few percent left while leaving the left one motionless. A low thud accompanies the lower boundary opening.\n[Shot 3] At 00:02.160, an off-white shutter fills the picture in three frames. Leave its interior blank for the stencil. A short dry snap punctuates the white.\n[Shot 4] At 00:02.280, dive gently over a nearly black bed of chips with a single bright red-edged wedge in the upper left. Allow a sparse chain of highlights to carry the eye towards center. Leave the rest dark. A thin wind rises and falls as the camera settles.\n[Shot 5] At 00:03.160, open a horizontal slit on one glossy crimson fin. Expand the slit upwards, keeping a quiet header at upper left and a broad uninterrupted block at lower right. The camera is locked perpendicular to the design. A mechanical slide comes to an audible stop.\n[Shot 6] At 00:04.040, a broad ivory strip travels briskly from right to left across the bands. Two narrower horizontal slots stay visible behind it. Keep their edges exactly parallel, with no perspective. Hear a brief swipe followed by a muted stop.\n[Shot 7] At 00:04.600, keep the right fifth clear as a narrow poster column. A shallow landscape window retreats to the upper left. Let the moving edge stop with a light metallic tap and hold the composition long enough for the separately typeset vertical word to read.\n[Shot 8] At 00:05.640, cut extremely close to a spray of silver and red slivers. They pass diagonally from lower left to upper right in several distinct depth planes. Focus stays on the middle blade. The nearest strip is soft, and a bright sweeping hiss leads into the next layout. At local 00:06.760, hold the last image without further action until 00:07.000. This still tail is an editing handle.\n\noverall_soundscape: Synchronized dry taps, shutter snaps and close blade movement against quiet air. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P05",
+      "title": "主歌 · 回响",
+      "start": 32.76,
+      "end": 41.96,
+      "duration": 10,
+      "cut_frames": 230,
+      "pad_frames": 20,
+      "pics": [
+        "./技能图标/whip.png"
+      ],
+      "master_shots": [
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the coiled leather whip, gold bindings and pink tassel in <Picture 1>.\n<Video 1> is the silent reference clip for this 10-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Match the two-window expansion, staggered horizontal moves and one centered release around the spiral whip. Follow <Video 1> for timing and framing and use <Subject 1> for the specified visual elements. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 4]): partially_preserved - the coil and tassel remain identifiable as the highlights become scarlet.\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nDesign flat, unlettered black poster planes with two photographic inserts and one sharply lit prop. Keep the center legible and leave all glyphs for compositing.\n[Shot 1] Two upright windows open from a central seam. One shows a silver blade and one a black ridge. Separate the windows horizontally with a precise opposing slide, leaving a flat black strip across their middle. A clipped double click accompanies the split. Keep the dark outer margins even for the outline repeats.\n[Shot 2] At 00:00.960, the photographic windows escape towards opposite edges. Hold a matte charcoal center. Three narrow horizontal displacements briefly step sideways and realign. A low electric crackle resolves immediately.\n[Shot 3] At 00:01.880, cut to two white fields on opposing corners. Between them, a blurred coil of black leather enters obliquely. Push a little closer, moving the rear layer more slowly than the foreground. Leave the broad central band free to receive the split red lettering. A soft double impact sounds.\n[Shot 4] At 00:02.680, bring <Subject 1> into clear focus. Its spiral handle and tassel sweep up and right, crossing a nearly black field. Follow with a short rightward truck. Let the leather unwind just enough to produce a soft snap.\n[Shot 5] At 00:03.320, four flat quadrants replace the coil. Two carry monochrome crags on opposing corners. Hold the other cells solid black. Open one right-hand cell horizontally and stop decisively. A clear tuned chime rings above the quiet friction of paper.\n[Shot 6] At 00:03.960, slide the entire board up by just under half its height. A single photograph remains in the upper left. Lock the lower black panel for one long word. A light travels precisely along the lower boundary and goes out. The chime decays across the transition.\n[Shot 7] At 00:05.280, switch to a front-facing near-black printing surface. Reveal five evenly spaced narrow vertical fields in sequence from left to right. Let all the fields settle completely before narrow gaps reopen. The rhythm comes from the shutter, with one dry tick per column. Leave the letterforms to the overlay.\n[Shot 8] At 00:06.560, open the central pair of panels into a broad offset staircase, high on the left and low on the right. The outer gutters stay dark. A faint pressure pulse moves towards the viewer while the grid remains square. A low knock punctuates the switch.\n[Shot 9] At 00:07.560, break the pale panel into large vertical stubs. Reveal a single thin landscape strip through their center, with a red shard left and a frosted ridge right. The strip drifts a short distance sideways under two still mattes. A bassy latch closes.\n[Shot 10] At 00:08.680, expose one continuous central field with the ridge still visible above and below it. Deliver a single close impact and freeze the camera immediately. No further pulse follows. At local 00:09.200, hold the last image without further action until 00:10.000. This still tail is an editing handle.\n\noverall_soundscape: Paper, restrained snaps, the whip release, one clear chime and a latch. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P06",
+      "title": "主歌 · 呼吸",
+      "start": 41.96,
+      "end": 49.72,
+      "duration": 8,
+      "cut_frames": 194,
+      "pad_frames": 6,
+      "pics": [],
+      "master_shots": [
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S42",
+        "S43",
+        "S44",
+        "S45",
+        "S46"
+      ],
+      "prompt": "subject_definitions:\n<Video 1> is the silent reference clip for this 8-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Translate the sequence of narrow windows, inverted type beats and a convex word into motion for a clean background pass. Follow <Video 1> for timing and framing. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nUse dense charcoal, small red speculars, crisp negative shapes and one burst of white. Protect the lyric and gameplay openings from generated letters, signs, captions or interface elements.\n[Shot 1] Return to the isolated black crystal. The upper spear carries a single white reflection. Duplicate only the lower tip in a thin slice at the foot of the frame. Ease the view down very slightly. A low breath of air fills the pause.\n[Shot 2] At 00:00.800, a narrow band of glossy debris travels upwards and stops near the top. Preserve two offset steps of clear charcoal under it. A small reflected glint drops once between the steps. Keep the surrounding surface flat. A crisp metallic contact marks its landing.\n[Shot 3] At 00:02.160, a white exposure edge rises sharply, exposing a shallow strip of dark stones below a clear open center. The stones drift slowly sideways. Hold the top left margin for a small connecting word. A short ring trails the opening.\n[Shot 4] At 00:02.960, snap to a dry ink-black board with two broad horizontal levels. Keep all motion out of the surface after the cut. The repeated words are a fixed print layer. A soft paper strike marks the change of layout.\n[Shot 5] At 00:03.720, reveal a vertical macro crop of a dark silver edge at screen left. Move it slowly outwards while the right two thirds stay open in two offset rows. A warm reflection replaces a cold one on the next accent. Two restrained knocks mark the successive changes.\n[Shot 6] At 00:04.760, strip away the photograph. Four short red light traces fall from uneven heights towards one common line in an otherwise flat field. Cut the traces off at the baseline and allow a brief motionless beat. A descending clatter stops cleanly.\n[Shot 7] At 00:05.720, let a dark curved drum turn face-on. Its central area swells gently with a single breath and the edges compress. Keep the bearing steady. A deep elastic sound expands once and falls away.\n[Shot 8] At 00:06.560, cut to absolute black with an empty vertical slot reserved for one white character. Hold still. One isolated click breaks the silence.\n[Shot 9] At 00:07.000, a wider opening replaces the slot. Keep the center empty for an external gameplay matte, edged by a faint red reflection. Push upward a fraction, then flood the frame with a warm white flare. A metallic sweep bridges into the next shot. At local 00:07.760, hold the last image without further action until 00:08.000. This still tail is an editing handle.\n\noverall_soundscape: A hard opening click, scattered metal contacts, a soft breathing pulse and one rise. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P07",
+      "title": "技能 · 红雾阵列",
+      "start": 49.72,
+      "end": 55.16,
+      "duration": 6,
+      "cut_frames": 136,
+      "pad_frames": 14,
+      "pics": [
+        "./技能图标/armor.png",
+        "./技能图标/burn.png",
+        "./技能图标/frost.png",
+        "./技能图标/lightning.png",
+        "./技能图标/maxhp.png",
+        "./技能图标/crit.png",
+        "./技能图标/homing.png",
+        "./技能图标/chorus.png",
+        "./技能图标/season.png"
+      ],
+      "master_shots": [
+        "S47",
+        "S48",
+        "S49",
+        "S50",
+        "S51"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the angular blue shield with inset panels and round rivets in <Picture 1>.\n<Subject 2> is the nested flame with a pointed tongue in <Picture 2>.\n<Subject 3> is the six-branched blue snow crystal with a central lozenge in <Picture 3>.\n<Subject 4> is the short blue lightning staff and bright jagged head from <Picture 4>.\n<Subject 5> is the heart-shaped shield with a central plus from <Picture 5>.\n<Subject 6> is the pointed impact burst with an inset exclamation shape from <Picture 6>.\n<Subject 7> is the open book and four-point gleam in <Picture 7>.\n<Subject 8> is the pair of notes and curved staff from <Picture 8>.\n<Subject 9> is the four bent bolts around the radiant central spark in <Picture 9>.\n<Video 1> is the silent reference clip for this 6-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Turn the diagonal focus travel into a frontal ten-tile array. Keep the original rhythm of the two graphic interruptions and the warm flare. Follow <Video 1> for timing and framing and use <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4>, <Subject 5>, <Subject 6>, <Subject 7>, <Subject 8>, <Subject 9> for the specified visual elements. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 2> (appears in [Shot 1], [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 3> (appears in [Shot 1], [Shot 2], [Shot 3], [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 4> (appears in [Shot 2], [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 5> (appears in [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 6> (appears in [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 7> (appears in [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 8> (appears in [Shot 5]): partially_preserved - keep the icon contour and interior openings, converting its colored areas to raised metallic facets.\n<Subject 9> (appears in [Shot 5]): partially_preserved - the four arms and hollow spacing survive the move into embossed metal.\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nRender raised silver emblems in dark enamel with a fine scarlet rim, clear separations, soft low smoke and pure polished glints. Preserve the nine source contours, one repeated tile and a clean unlettered field throughout, leaving the precise final relief stamps and all typography to the compositor.\n[Shot 1] Start in smoky burgundy below the near edge of a tilted metal display. A foreshortened hexagon enters from upper right carrying the riveted shield of <Subject 1>. Track diagonally above it towards the back right. The shield slides down and left into focus, followed by the fire of <Subject 2> and a soft glimpse of <Subject 3>. Give the silver relief a narrow highlight and the plate sides a dull red enamel edge. A blade-like sound travels across the field.\n[Shot 2] At 00:01.320, continue the same move without a cut. The nearest shield softens. Rack focus first to the head of the staff <Subject 4> and then farther to the snow crystal <Subject 3>. A white glint travels around its upper bevel and pools at the center. Slight parallax exposes a larger plate on the far right. Keep the shallow angle unchanged. A crystalline ticking grows brighter.\n[Shot 3] At 00:03.920, punch directly into the shining crystal <Subject 3>. Stretch its edges radially into a high-contrast black and white burst, then return to the close plate for a two-frame glimpse. Keep the left margin available. A blunt hit cracks into a short bright echo.\n[Shot 4] At 00:04.280, switch to a halftone crop of the plate. The right side becomes a clear dark panel. Vertical streaks pull down and the whole image pinches into a tiny central point. One sharp mechanical snap lands.\n[Shot 5] At 00:04.480, open immediately on a level frontal view of the complete display. Five small hexagons form a compact staggered cluster on the left, carrying <Subject 5>, <Subject 6>, <Subject 4>, <Subject 7> and <Subject 8>. Four larger tiles occupy a square in the middle with <Subject 2>, <Subject 3>, <Subject 1> and another <Subject 4>. The single oversized hexagon to the right carries <Subject 9>, with all four crooked rays distinct. The pullback brakes hard. Warm light rises from below until the entire frame goes white. End with a thin ringing decay. At local 00:05.440, hold the last image without further action until 00:06.000. This still tail is an editing handle.\n\noverall_soundscape: Soft metallic passes move into isolated ticks, two sharp hits and a ringing tail. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P08",
+      "title": "衣装 · 三页四套",
+      "start": 55.16,
+      "end": 68.24,
+      "duration": 14,
+      "cut_frames": 327,
+      "pad_frames": 23,
+      "pics": [
+        "../../03-game/play/assets/boss_ai.png",
+        "../../03-game/play/assets/boss_queen.png",
+        "../../03-game/play/assets/boss_qipao.png",
+        "../../03-game/play/assets/boss_angel.png"
+      ],
+      "master_shots": [
+        "S52",
+        "S53",
+        "S54",
+        "S55"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is Zeyin in her orbital outfit from <Picture 1>, with violet hair, planetary halo, black stagewear and a pointing glove.\n<Subject 2> is the same Zeyin in her queen outfit from <Picture 2>, with pink hair, glasses, a fur jacket and a long whip.\n<Subject 3> is Zeyin wearing the red-and-gold dress in <Picture 3>, with an open fan and an antler hairpin.\n<Subject 4> is Zeyin in the winged costume from <Picture 4>, with a lily, a pink halo and a white dress.\n<Video 1> is the silent reference clip for this 14-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Present one heroine in four costumes across three editorial spreads. The final spread changes costume behind a moving petal without changing the camera. Follow <Video 1> for timing and framing and use <Subject 1>, <Subject 2>, <Subject 3>, <Subject 4> for the specified visual elements. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - preserve the pose, original costume, accessories, colors and illustration proportions.\n<Subject 2> (appears in [Shot 2]): fully_preserved - preserve the pose, original costume, accessories, colors and illustration proportions.\n<Subject 3> (appears in [Shot 3]): fully_preserved - preserve the pose, original costume, accessories, colors and illustration proportions.\n<Subject 4> (appears in [Shot 4]): fully_preserved - preserve the pose, original costume, accessories, colors and illustration proportions.\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nArt-direct a series of full-bleed fashion pages using crisp illustrated portrait cutouts and dimensional practical scenery. Keep labels blank and retain the source art proportions.\n[Shot 1] Let the white field resolve into a dark studio with a pale rectangular softbox, dull brass trim and two black flags. Compose for a full-height magazine page. Place <Subject 1> slightly right of center. Her short violet bob, tilted orbit, metal star pins and cold blue fingertips must stay intact. Her pointing hand reaches into the middle without touching the empty left title column. The pose remains printed and still. Dolly forward very slowly. The front flag slips left a little faster than the rear panel grows. A shutter ticks once and a restrained softbox hum takes over. Keep the screen clear of studio lettering.\n[Shot 2] At 00:03.320, wipe diagonally through fine white stripes. Overexpose the old studio, then recover a pale blue paper edge, a rose-colored window and loose petals. <Subject 2> now stands on the right. Retain her pink pinned hair, blue spectacles, white fur trim and the full arc of the tasselled whip. Let the whip lead the eye towards the blank left third. It remains rigid relative to her hand. The window almost holds still while foreground petals travel down and slightly left. Push closer by only a few percent. A small paper flick gives way to light airy room tone. Hold the last clear composition before a short sideways drift.\n[Shot 3] At 00:08.040, white washes over the paper. A mint garden and ivory flowers emerge inside a torn-edged vignette on the right. Set <Subject 3> against the leaves. Preserve the red and gold dress, floral antler pin and open blue fan. Her fan points to the white title area. Begin a slow, continuous push from a level camera. Keep the lower left clean and the horizon still. A small rustle of leaves drifts past.\n[Shot 4] At 00:10.560, continue the same garden shot and the same slow dolly. An ivory petal follows the fan ribs across the figure. At complete occlusion exchange the printed portrait for <Subject 4>. Reveal her pink hair, lily, halo, open hand, two white wings and gold-edged dress with a clean silhouette. Preserve the unbroken background and identical scale. The left column remains vacant. A light feather sound leads into a red sweep crossing the page at the end. At local 00:13.080, hold the last image without further action until 00:14.000. This still tail is an editing handle.\n\noverall_soundscape: A shutter and lamp hum give way to paper, leaves and a light feather sweep. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P09",
+      "title": "高潮 · 熔核",
+      "start": 68.24,
+      "end": 76.2,
+      "duration": 8,
+      "cut_frames": 199,
+      "pad_frames": 1,
+      "pics": [
+        "../../03-game/play/assets/dragons.png"
+      ],
+      "master_shots": [
+        "S56",
+        "S57",
+        "S58",
+        "S59"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the obsidian scale and orange fissure pattern on the lower-right lava dragon in <Picture 1>. Use only this material in close-up.\n<Video 1> is the silent reference clip for this 8-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Follow a sustained ribbon vortex into a rolling core of molten scales with a single hard material change. Follow <Video 1> for timing and framing and use <Subject 1> for the specified visual elements. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 4]): attribute_transfer - the lava dragon's black ridges and molten seams become a physical surface.\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nCombine lacquered red brushwork with rigid crystalline surfaces and deep optical blacks. Hold a consistent diagonal light axis, keep the picture textless and protect a dark strip near the lower left for editorial microtype.\n[Shot 1] A vermilion brush stroke sweeps over the last trace of a white page. Thick strands of red enamel rush diagonally from the lower left towards the upper right. Pin a single cold white spark just above the center of the composition. It has a long thin diffraction line pointing down and right. Hold the camera level and stationary. Let layers of ribbon arc around the spark at different distances, the closest strokes occupying half the frame for an instant. Deep crimson gaps show behind the fast strands. A long rising rush is audible, with a fine metallic whistle above it.\n[Shot 2] At 00:01.760, stay inside the same moving structure. One dark band crosses below the light and curls back around the axis. Tighten the inner arc by a small amount. A silver filament picks up a trace of dawn gold while the rest stays red. The outer streaks continue their earlier direction at the same speed. Keep the white point sharp and the nearer ribbon edges soft. A low mechanical tone starts underneath the wind.\n[Shot 3] At 00:03.600, maintain the long take as three broad strokes sweep successively across the near plane. Their edges fold around an empty central opening. Never let the spark drift with them. Build contrast by showing a deeper black between the second and third passes. A thin shaft of white follows the red streak, then the nearest ribbon takes over the full screen. The mechanical tone swells and cuts off abruptly.\n[Shot 4] At 00:06.080, cut close to one massive irregular rock suspended in darkness. Borrow the ridged surface of <Subject 1>. A broad silvery face rolls across the upper left, exposing tiny molten orange fissures beneath the black scales. Tilt up slowly to follow its heavy movement, letting the nearest facets briefly drop out of focus. Fine chips travel independently past the lens with convincing inertia. An orange line grows across the underside. The rock gathers pressure and begins to split to the sound of a deep stressed creak. Hold the dense center intact until the explosive cut. At local 00:07.960, hold the last image without further action until 00:08.000. This still tail is an editing handle.\n\noverall_soundscape: A low wind and a rising metallic tone stop before the rock creaks. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    },
+    {
+      "id": "P10",
+      "title": "终章 · 星轨",
+      "start": 76.2,
+      "end": 86.28,
+      "duration": 11,
+      "cut_frames": 252,
+      "pad_frames": 23,
+      "pics": [],
+      "master_shots": [
+        "S60",
+        "S61",
+        "S62",
+        "S63",
+        "S64",
+        "S65",
+        "S66",
+        "S67"
+      ],
+      "prompt": "subject_definitions:\n<Video 1> is the silent reference clip for this 11-second segment. Follow the edit timing, camera path and changing proportions of its graphic fields.\n\nsummary:\n[reference generation] Move through a disintegrating core and a metal aperture to an empty, motionless end-card background. Follow <Video 1> for timing and framing. Generate a clean picture pass with original imagery and no baked-in text.\n\nretention_analysis:\n<Video 1> (cut and pacing structure): fully_preserved - follow the supplied motion, transitions, pauses and end hold.\n\ndetailed_description:\nUse an optical tunnel of real overlapping metal blades with restrained silver sparks and deep red fog. Keep the end plate free of generated emblems, logos, captions, decorative text and source marks.\n[Shot 1] Burst the dark core into incandescent flakes. Pull the camera straight backwards fast, keeping the fracture at dead center. Large fragments leave the borders with angular momentum while hundreds of smaller ones remain suspended at depth. A short low explosion breaks into bright sharp debris.\n[Shot 2] At 00:01.160, a tiny silver pinwheel emerges between the receding chips. Twelve curved blades become visible against dark red. Reverse the camera into a forward push. Let the blades rotate together around an open bore while individual chips drift away. A ratchet rises in pitch.\n[Shot 3] At 00:02.160, split the bright iris along its seams and expose a small crimson cavity. Move rapidly into it. Let the broken edges slide past the lens. Protect the center of the cavity as a clear recess for a separate silver token. A short bell tone follows the metallic release.\n[Shot 4] At 00:03.000, the token recess vanishes behind one blade. Enter a deep corridor of red folded fins, the outer fan rotating clockwise against a darker inner bank turning in reverse. Fly straight through with a slight roll under twelve degrees. Rigid facets catch brief white edges. Close the central opening to near black as the rush reaches its peak.\n[Shot 5] At 00:04.880, a white disc flashes, deep scarlet replaces it, and vertical streaks open like a shutter in three very fast steps. A hard final impact cuts the rushing sound. Leave the opening unmarked.\n[Shot 6] At 00:05.000, resolve into a frontal full-bleed scene. Dark steel braces recede diagonally into muted red mist at the margins. A clean circular area remains empty in the center, deep enough in value to hold a pure white insignia during finishing. Lock the camera absolutely. Only the far haze drifts a fraction to the right, never crossing in front of the reserved mark. Allow the impact to decay to silence.\n[Shot 7] At 00:08.240, fade the whole background to black at a constant rate. Preserve registration and let the last traces of crimson disappear together. Silence continues.\n[Shot 8] At 00:09.840, hold pure black through the end, with no return of light or sound. At local 00:10.080, hold the last image without further action until 00:11.000. This still tail is an editing handle.\n\noverall_soundscape: Explosive grit, a metallic ratchet, one bell, a last impact and clean silence. No dialogue or singing.\n\nnon_diegetic_music: No music. The continuous original song will be laid in during editing."
+    }
+  ],
+  "type_events": [
+    {
+      "id": "T01",
+      "lyric_id": "L01",
+      "start": 26.44,
+      "end": 27.28,
+      "in_frame": 661,
+      "out_frame": 682,
+      "text": "DRAW",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        24,
+        31
+      ],
+      "cap_height_pct": 27,
+      "fill": "#FF203D",
+      "motion": "x:-480px/5f ease-out",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T02",
+      "lyric_id": "L01",
+      "start": 26.72,
+      "end": 27.28,
+      "in_frame": 668,
+      "out_frame": 682,
+      "text": "me",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        69,
+        60
+      ],
+      "cap_height_pct": 9,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T03",
+      "lyric_id": "L01",
+      "start": 27.28,
+      "end": 28.16,
+      "in_frame": 682,
+      "out_frame": 704,
+      "text": "to the",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        14,
+        32
+      ],
+      "cap_height_pct": 8,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T04",
+      "lyric_id": "L01",
+      "start": 27.48,
+      "end": 28.28,
+      "in_frame": 687,
+      "out_frame": 707,
+      "text": "LIGHT",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        37,
+        59
+      ],
+      "cap_height_pct": 44,
+      "fill": "#FF203D",
+      "motion": "mask-up/6f, 28.16 scale:1→3.4/3f white knockout",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T05",
+      "lyric_id": "L02",
+      "start": 29.16,
+      "end": 30.04,
+      "in_frame": 729,
+      "out_frame": 751,
+      "text": "let the",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        19,
+        21
+      ],
+      "cap_height_pct": 7,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T06",
+      "lyric_id": "L02",
+      "start": 29.64,
+      "end": 30.6,
+      "in_frame": 741,
+      "out_frame": 765,
+      "text": "CLOUDS",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        77,
+        71
+      ],
+      "cap_height_pct": 24,
+      "fill": "#FF203D",
+      "motion": "mask-up/6f, white bar occlusion at 30.04",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T07",
+      "lyric_id": "L02",
+      "start": 30.04,
+      "end": 30.6,
+      "in_frame": 751,
+      "out_frame": 765,
+      "text": "be",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        54,
+        49
+      ],
+      "cap_height_pct": 8,
+      "fill": "#141418",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T08",
+      "lyric_id": "L02",
+      "start": 30.6,
+      "end": 31.64,
+      "in_frame": 765,
+      "out_frame": 791,
+      "text": "LIFTED.",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        86,
+        50
+      ],
+      "cap_height_pct": 16,
+      "fill": "#FF203D",
+      "motion": "rotated 90deg as a block, x:112%→86%/7f",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T09",
+      "lyric_id": "L03",
+      "start": 32.76,
+      "end": 33.72,
+      "in_frame": 819,
+      "out_frame": 843,
+      "text": "We can",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        34,
+        51
+      ],
+      "cap_height_pct": 7,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T10",
+      "lyric_id": "L03",
+      "start": 32.92,
+      "end": 33.72,
+      "in_frame": 823,
+      "out_frame": 843,
+      "text": "RISE",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        61,
+        50
+      ],
+      "cap_height_pct": 20,
+      "fill": "#FF203D",
+      "motion": "scale:1→1.18/14f",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T11",
+      "lyric_id": "L03",
+      "start": 33.72,
+      "end": 34.64,
+      "in_frame": 843,
+      "out_frame": 866,
+      "text": "above the",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        32,
+        50
+      ],
+      "cap_height_pct": 6,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T12",
+      "lyric_id": "L03",
+      "start": 33.72,
+      "end": 35.44,
+      "in_frame": 843,
+      "out_frame": 886,
+      "text": "NOISE",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        63,
+        50
+      ],
+      "cap_height_pct": 22,
+      "fill": "#FF203D",
+      "motion": "three slices reunite/2f, 34.64 stagger ±9.5%H/4f",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T13",
+      "lyric_id": "L04",
+      "start": 36.08,
+      "end": 36.72,
+      "in_frame": 902,
+      "out_frame": 918,
+      "text": "with the",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        21,
+        57
+      ],
+      "cap_height_pct": 7,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T14",
+      "lyric_id": "L04",
+      "start": 36.28,
+      "end": 36.8,
+      "in_frame": 907,
+      "out_frame": 920,
+      "text": "CHIME",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        73,
+        56
+      ],
+      "cap_height_pct": 22,
+      "fill": "#FF203D",
+      "motion": "window reveal/4f",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T15",
+      "lyric_id": "L04",
+      "start": 36.72,
+      "end": 38.04,
+      "in_frame": 918,
+      "out_frame": 951,
+      "text": "of sweet",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        66,
+        24
+      ],
+      "cap_height_pct": 5,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T16",
+      "lyric_id": "L04",
+      "start": 37.08,
+      "end": 38.04,
+      "in_frame": 927,
+      "out_frame": 951,
+      "text": "Melody",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        54,
+        67
+      ],
+      "cap_height_pct": 26,
+      "fill": "#FF203D",
+      "motion": "left-right reveal/9f, 37.84 whole page exits",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T17",
+      "lyric_id": "L05",
+      "start": 38.04,
+      "end": 39.32,
+      "in_frame": 951,
+      "out_frame": 983,
+      "text": "we've sung before.",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        50,
+        50
+      ],
+      "cap_height_pct": 5.5,
+      "fill": "#F7F5F2",
+      "motion": "fixed 5x4 staggered print, column mask only",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T18",
+      "lyric_id": "L05",
+      "start": 39.32,
+      "end": 40.32,
+      "in_frame": 983,
+      "out_frame": 1008,
+      "text": "we've",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        22,
+        19
+      ],
+      "cap_height_pct": 4,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T19",
+      "lyric_id": "L05",
+      "start": 39.32,
+      "end": 40.32,
+      "in_frame": 983,
+      "out_frame": 1008,
+      "text": "SUNG",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        38,
+        36
+      ],
+      "cap_height_pct": 22,
+      "fill": "#F7F5F2",
+      "motion": "linked pair K05 zoom:1→1.07",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T20",
+      "lyric_id": "L05",
+      "start": 39.32,
+      "end": 40.32,
+      "in_frame": 983,
+      "out_frame": 1008,
+      "text": "BEFORE.",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        62,
+        63
+      ],
+      "cap_height_pct": 22,
+      "fill": "#F7F5F2",
+      "motion": "linked pair K05 zoom:1→1.07",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T21",
+      "lyric_id": "L06",
+      "start": 40.72,
+      "end": 41.44,
+      "in_frame": 1018,
+      "out_frame": 1036,
+      "text": "SING",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        50,
+        28
+      ],
+      "cap_height_pct": 31,
+      "fill": "#FF203D",
+      "motion": "crop from top/4f",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T22",
+      "lyric_id": "L06",
+      "start": 40.72,
+      "end": 41.44,
+      "in_frame": 1018,
+      "out_frame": 1036,
+      "text": "it",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        42,
+        51
+      ],
+      "cap_height_pct": 6,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T23",
+      "lyric_id": "L06",
+      "start": 41.44,
+      "end": 41.96,
+      "in_frame": 1036,
+      "out_frame": 1049,
+      "text": "OUT,",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        50,
+        50
+      ],
+      "cap_height_pct": 47,
+      "fill": "#FF203D",
+      "motion": "scale:.78→1.12→1/6f",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T24",
+      "lyric_id": "L07",
+      "start": 42.76,
+      "end": 44.12,
+      "in_frame": 1069,
+      "out_frame": 1103,
+      "text": "let the",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        31,
+        42
+      ],
+      "cap_height_pct": 7,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T25",
+      "lyric_id": "L07",
+      "start": 43,
+      "end": 44.12,
+      "in_frame": 1075,
+      "out_frame": 1103,
+      "text": "GRAY",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        58,
+        42
+      ],
+      "cap_height_pct": 16,
+      "fill": "#FF203D",
+      "motion": "y:-16%H→0/5f",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T26",
+      "lyric_id": "L07",
+      "start": 43.36,
+      "end": 44.12,
+      "in_frame": 1084,
+      "out_frame": 1103,
+      "text": "give way",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        62,
+        61
+      ],
+      "cap_height_pct": 7,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T27",
+      "lyric_id": "L07",
+      "start": 43.72,
+      "end": 44.92,
+      "in_frame": 1093,
+      "out_frame": 1123,
+      "text": "to",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        17,
+        32
+      ],
+      "cap_height_pct": 7,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T28",
+      "lyric_id": "L07",
+      "start": 44.12,
+      "end": 44.92,
+      "in_frame": 1103,
+      "out_frame": 1123,
+      "text": "CLARITY,",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        55,
+        40
+      ],
+      "cap_height_pct": 34,
+      "fill": "#F7F5F2",
+      "motion": "mask-up/4f",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T29",
+      "lyric_id": "L08",
+      "start": 44.92,
+      "end": 45.68,
+      "in_frame": 1123,
+      "out_frame": 1142,
+      "text": "there is",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        50,
+        50
+      ],
+      "cap_height_pct": 20,
+      "fill": "#FF203D",
+      "motion": "fixed 3 columns x 2 rows",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T30",
+      "lyric_id": "L08",
+      "start": 45.68,
+      "end": 46.2,
+      "in_frame": 1142,
+      "out_frame": 1155,
+      "text": "POWER",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        56,
+        36
+      ],
+      "cap_height_pct": 17,
+      "fill": "#FF203D",
+      "motion": "x:78%→56%/5f",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T31",
+      "lyric_id": "L08",
+      "start": 46,
+      "end": 46.72,
+      "in_frame": 1150,
+      "out_frame": 1168,
+      "text": "in the",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        47,
+        58
+      ],
+      "cap_height_pct": 6,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T32",
+      "lyric_id": "L08",
+      "start": 46.2,
+      "end": 46.72,
+      "in_frame": 1155,
+      "out_frame": 1168,
+      "text": "WARMTH",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        70,
+        60
+      ],
+      "cap_height_pct": 18,
+      "fill": "#FF203D",
+      "motion": "mask left to right/4f",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T33",
+      "lyric_id": "L08",
+      "start": 46.72,
+      "end": 47.68,
+      "in_frame": 1168,
+      "out_frame": 1192,
+      "text": "of every",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        19,
+        28
+      ],
+      "cap_height_pct": 6,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T34",
+      "lyric_id": "L08",
+      "start": 46.8,
+      "end": 47.68,
+      "in_frame": 1170,
+      "out_frame": 1192,
+      "text": "NOTE",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        52,
+        49
+      ],
+      "cap_height_pct": 34,
+      "fill": "#FF203D",
+      "motion": "split fall 26%H/13f",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T35",
+      "lyric_id": "L08",
+      "start": 47.32,
+      "end": 47.68,
+      "in_frame": 1183,
+      "out_frame": 1192,
+      "text": "I",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        88,
+        57
+      ],
+      "cap_height_pct": 10,
+      "fill": "#FF203D",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T36",
+      "lyric_id": "L08",
+      "start": 47.68,
+      "end": 48.52,
+      "in_frame": 1192,
+      "out_frame": 1213,
+      "text": "BREATHE.",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        50,
+        50
+      ],
+      "cap_height_pct": 29,
+      "fill": "#FF203D",
+      "motion": "barrel bulge:0→.12/16f then hold",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T37",
+      "lyric_id": "L09",
+      "start": 48.52,
+      "end": 48.96,
+      "in_frame": 1213,
+      "out_frame": 1224,
+      "text": "I",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        50,
+        50
+      ],
+      "cap_height_pct": 53,
+      "fill": "#F7F5F2",
+      "motion": "hard isolate and hold",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T38",
+      "lyric_id": "L09",
+      "start": 48.96,
+      "end": 49.72,
+      "in_frame": 1224,
+      "out_frame": 1243,
+      "text": "I AM",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        50,
+        50
+      ],
+      "cap_height_pct": 53,
+      "fill": "GAMEPLAY_ALPHA",
+      "motion": "gameplay alpha reveal, flare at 49.56",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T39",
+      "lyric_id": "L09",
+      "start": 49.72,
+      "end": 53.64,
+      "in_frame": 1243,
+      "out_frame": 1341,
+      "text": "the rhythm and the dream.",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        24,
+        82
+      ],
+      "cap_height_pct": 2.6,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 54
+    },
+    {
+      "id": "T40",
+      "lyric_id": "L10",
+      "start": 53.64,
+      "end": 53.8,
+      "in_frame": 1341,
+      "out_frame": 1345,
+      "text": "HEAR",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        50,
+        50
+      ],
+      "cap_height_pct": 49,
+      "fill": "#F7F5F2",
+      "motion": "radial zoom/4f",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T41",
+      "lyric_id": "L10",
+      "start": 53.88,
+      "end": 54,
+      "in_frame": 1347,
+      "out_frame": 1350,
+      "text": "HEAR",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        29,
+        52
+      ],
+      "cap_height_pct": 45,
+      "fill": "#F7F5F2",
+      "motion": "left punch on/3f",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T42",
+      "lyric_id": "L10",
+      "start": 54,
+      "end": 54.2,
+      "in_frame": 1350,
+      "out_frame": 1355,
+      "text": "ME!",
+      "role": "【动态主词】",
+      "anchor_center_pct": [
+        78,
+        53
+      ],
+      "cap_height_pct": 50,
+      "fill": "#FF203D",
+      "motion": "54.08 vertical tear, 54.16 pinch",
+      "fit_max_width_pct": 86
+    },
+    {
+      "id": "T43",
+      "lyric_id": "L11",
+      "start": 55.16,
+      "end": 58.48,
+      "in_frame": 1379,
+      "out_frame": 1462,
+      "text": "Through the doubts, through the sky that's fading,",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        19,
+        78
+      ],
+      "cap_height_pct": 2.5,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 32
+    },
+    {
+      "id": "T44",
+      "lyric_id": "L12",
+      "start": 58.48,
+      "end": 61.6,
+      "in_frame": 1462,
+      "out_frame": 1540,
+      "text": "a bright world lies in wait for me.",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        19,
+        78
+      ],
+      "cap_height_pct": 2.5,
+      "fill": "#24344A",
+      "motion": "hold",
+      "fit_max_width_pct": 32
+    },
+    {
+      "id": "T45",
+      "lyric_id": "L13",
+      "start": 61.6,
+      "end": 64.72,
+      "in_frame": 1540,
+      "out_frame": 1618,
+      "text": "Every smile, every song awaking,",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        19,
+        78
+      ],
+      "cap_height_pct": 2.5,
+      "fill": "#24344A",
+      "motion": "hold",
+      "fit_max_width_pct": 32
+    },
+    {
+      "id": "T46",
+      "lyric_id": "L14",
+      "start": 64.72,
+      "end": 68.24,
+      "in_frame": 1618,
+      "out_frame": 1706,
+      "text": "this is our Melody of peace.",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        19,
+        78
+      ],
+      "cap_height_pct": 2.5,
+      "fill": "#24344A",
+      "motion": "hold",
+      "fit_max_width_pct": 32
+    },
+    {
+      "id": "T47",
+      "lyric_id": "L15",
+      "start": 68.24,
+      "end": 70,
+      "in_frame": 1706,
+      "out_frame": 1750,
+      "text": "I'll end the quiet lonely night,",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        25,
+        82
+      ],
+      "cap_height_pct": 2.5,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 41
+    },
+    {
+      "id": "T48",
+      "lyric_id": "L16",
+      "start": 70,
+      "end": 71.84,
+      "in_frame": 1750,
+      "out_frame": 1796,
+      "text": "I'll paint the dawn with golden light.",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        25,
+        82
+      ],
+      "cap_height_pct": 2.5,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 41
+    },
+    {
+      "id": "T49",
+      "lyric_id": "L17",
+      "start": 71.84,
+      "end": 75.6,
+      "in_frame": 1796,
+      "out_frame": 1890,
+      "text": "You are my sweetest victory!",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        25,
+        82
+      ],
+      "cap_height_pct": 2.5,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 41
+    },
+    {
+      "id": "T50",
+      "lyric_id": "L18",
+      "start": 75.6,
+      "end": 78.6,
+      "in_frame": 1890,
+      "out_frame": 1965,
+      "text": "Melody!",
+      "role": "【静态副词】",
+      "anchor_center_pct": [
+        25,
+        82
+      ],
+      "cap_height_pct": 2.5,
+      "fill": "#F7F5F2",
+      "motion": "hold",
+      "fit_max_width_pct": 41
+    }
+  ],
+  "assets": {
+    "game": "../../03-game/play/index.html",
+    "logo": "../泽音_星轨徽章/泽音_星轨.svg",
+    "layers": "../泽音_星轨徽章/泽音_星轨_PV分层.zip",
+    "gameplay": "../换肤与巨龙图鉴_预览/AI音与苍雷巨龙.png",
+    "skill_folder": "./技能图标/",
+    "posters": [
+      "../../03-game/play/assets/boss_ai.png",
+      "../../03-game/play/assets/boss_queen.png",
+      "../../03-game/play/assets/boss_qipao.png",
+      "../../03-game/play/assets/boss_angel.png"
+    ]
+  },
+  "layout": {
+    "skill_orbit": {
+      "time": 23.4,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "order": "clockwise from top, ellipse radii in frame units",
+      "inner": {
+        "radius": [
+          0.17,
+          0.23
+        ],
+        "ids": [
+          "armor",
+          "frost",
+          "season",
+          "burn",
+          "chorus",
+          "lightning",
+          "whip",
+          "homing"
+        ]
+      },
+      "outer": {
+        "radius": [
+          0.31,
+          0.34
+        ],
+        "ids": [
+          "front",
+          "diag",
+          "bounce",
+          "pierce",
+          "laser",
+          "boomerang",
+          "power",
+          "haste",
+          "speed",
+          "crit",
+          "maxhp",
+          "guard"
+        ]
+      },
+      "tile_height_pct": 8.6,
+      "scale_keys": [
+        [
+          23.4,
+          1.85
+        ],
+        [
+          23.56,
+          1.31
+        ],
+        [
+          24.04,
+          1.03
+        ],
+        [
+          24.72,
+          1
+        ]
+      ]
+    },
+    "skill_hexes": {
+      "time": 54.2,
+      "format": "[id, center_x_pct, center_y_pct, height_pct]",
+      "tiles": [
+        [
+          "maxhp",
+          17,
+          32,
+          15
+        ],
+        [
+          "crit",
+          11,
+          49,
+          15
+        ],
+        [
+          "lightning",
+          23,
+          49,
+          15
+        ],
+        [
+          "homing",
+          17,
+          66,
+          15
+        ],
+        [
+          "chorus",
+          34,
+          49,
+          15
+        ],
+        [
+          "burn",
+          42,
+          31,
+          25
+        ],
+        [
+          "frost",
+          59,
+          31,
+          25
+        ],
+        [
+          "armor",
+          42,
+          67,
+          25
+        ],
+        [
+          "lightning",
+          59,
+          67,
+          25
+        ],
+        [
+          "season",
+          79,
+          49,
+          46
+        ]
+      ]
+    },
+    "poster": {
+      "anchor": [
+        0.65,
+        0.53
+      ],
+      "full_figure_height_pct": 88,
+      "title_box_pct": [
+        6,
+        18,
+        30,
+        50
+      ],
+      "tag": "ZEYIN",
+      "names": [
+        "ORBIT",
+        "ROSE LASH",
+        "BLOOM",
+        "HALO"
+      ]
+    },
+    "logo": {
+      "size_pct_height": 46,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "color": "#FFFFFF",
+      "hold": [
+        81.2,
+        84.44
+      ],
+      "fade": [
+        84.44,
+        86.04
+      ]
+    },
+    "graphics": "Layer order back to front. Separate flat type and logos. Mask width takes priority over cap height. Keep relative letter proportions. Do not animate static support text."
+  }
+}

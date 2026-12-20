@@ -1,0 +1,15 @@
+# Generated outputs and local dependencies
+/dist/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+/02-pv/PV_首版/work/
+/02-pv/**/*.mp4
+/02-pv/PV_首版/*.wav
+/02-pv/PV_首版/画面预览.jpg
+*.rgba
+*.part.mp4
+.DS_Store
+Thumbs.db
+desktop.ini

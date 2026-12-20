@@ -1,0 +1,13 @@
+{
+  "name": "zeyin-lulu-pv",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.5",
+    "jszip": "3.10.1"
+  }
+}
